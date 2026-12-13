@@ -17,7 +17,7 @@ export const experience = [
     badge: "AI Platforms & Data",
     company: "Agents Only Technologies (part of TP)",
     type: "AI Data & Evaluation",
-    location: "India",
+    location: "Vancouver, Canada",
     remote: true,
     period: "Sep 2026 - Present",
     current: true,
