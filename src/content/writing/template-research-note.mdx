@@ -1,0 +1,65 @@
+---
+# DRAFT TEMPLATE: never published (draft: true). Copy this file to start a post.
+# File name becomes the URL: src/content/writing/my-post.mdx → /writing/my-post/
+title: "Template: how a research post on this site is structured"
+description: "A working example of every block a post can use: TL;DR, key findings, callouts, figures, code, math, footnotes and citations."
+type: research          # article | research | report
+date: 2027-01-01
+# updated: 2027-02-01   # set when you revise; shown on the page and in search results
+tags: [template, evaluation]
+draft: true             # visible in `npm run dev`, never in production
+tldr: "Lead with the answer in two or three sentences. Search engines and AI assistants quote this block more than anything else on the page."
+keyFindings:
+  - "One finding per line, each with a number where you have one."
+  - "Include the negative result if there is one; it builds trust."
+# pdf: /reports/my-report.pdf   # for reports: put the file in public/reports/
+# doi: 10.5281/zenodo.0000000   # if archived on Zenodo, arXiv, etc.
+---
+
+import Callout from "../../components/mdx/Callout.astro";
+
+## The question
+
+Open with the problem in plain words. Each `##` heading appears in the table of
+contents, so phrase headings the way a reader would search for them.
+
+## Method
+
+Describe the setup precisely enough that someone could repeat it.
+
+<Callout type="insight" title="Why this matters">
+Callouts highlight one idea. Use `note`, `insight` or `warning`.
+</Callout>
+
+### Data
+
+Tables render with GitHub-flavoured Markdown:
+
+| Split | Rows | Seeds |
+| ----- | ---: | ----: |
+| Train | 1,000 | 5 |
+| Test  | 250 | 5 |
+
+### Metric
+
+Inline math like $IC = \operatorname{corr}(\hat{r}, r)$ and display math:
+
+$$
+\text{Sharpe} = \frac{\mathbb{E}[R_p - R_f]}{\sigma_p}
+$$
+
+## Results
+
+```python
+def score(pred, actual):
+    """Code blocks are highlighted at build time, in light and dark themes."""
+    return spearmanr(pred, actual).correlation
+```
+
+State results with their uncertainty.[^1]
+
+## Limitations
+
+Say what the result does not show.
+
+[^1]: Footnotes collect at the end of the post automatically.

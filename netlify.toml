@@ -1,0 +1,41 @@
+# Netlify build for the Astro site. Settings here override the Netlify UI.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Résumé PDFs are built locally (npm run build:resumes); skip Chromium on deploy.
+  PUPPETEER_SKIP_DOWNLOAD = "true"
+  # When the custom domain is live, set SITE_URL here or in the Netlify UI, e.g.:
+  # SITE_URL = "https://example.com"
+
+# When the custom domain is live, send the old address there permanently
+# so search ranking carries over (replace example.com):
+# [[redirects]]
+#   from = "https://mohdtalib.netlify.app/*"
+#   to = "https://example.com/:splat"
+#   status = 301
+#   force = true
+
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/writing/*.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    X-Robots-Tag = "noindex"

@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import {
   animate,
   motion,
-  useInView,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -45,35 +44,46 @@ export function Reveal({
  */
 export function CountUp({ value, className }: { value: string; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -40px 0px" });
   const reduce = useReducedMotion();
-  const match = value.match(/^(\D*)([\d,]+(?:\.\d+)?)(.*)$/);
-  const [display, setDisplay] = useState(() =>
-    match && !reduce ? `${match[1]}0${match[3]}` : value,
-  );
 
+  // The server-rendered HTML always holds the real value, so crawlers and
+  // no-JS readers see "95%", not "0%". After hydration, a metric that is
+  // still below the fold is reset to zero and counts up when it arrives.
   useEffect(() => {
-    if (!match || reduce || !inView) return;
+    const el = ref.current;
+    const match = value.match(/^(\D*)([\d,]+(?:\.\d+)?)(.*)$/);
+    if (!el || !match || reduce) return;
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight && r.bottom > 0) return; // already visible: leave it
     const [, prefix, num, suffix] = match;
     const target = Number(num.replace(/,/g, ""));
     const decimals = num.includes(".") ? num.split(".")[1].length : 0;
     const grouped = num.includes(",");
-    const controls = animate(0, target, {
-      duration: 1.4,
-      ease: EASE,
-      onUpdate: (v) => {
-        const n = decimals ? v.toFixed(decimals) : Math.round(v).toString();
-        const out = grouped ? Number(n).toLocaleString("en-US") : n;
-        setDisplay(`${prefix}${out}${suffix}`);
+    const render = (v: number) => {
+      const n = decimals ? v.toFixed(decimals) : Math.round(v).toString();
+      el.textContent = `${prefix}${grouped ? Number(n).toLocaleString("en-US") : n}${suffix}`;
+    };
+    render(0);
+    let controls: ReturnType<typeof animate> | undefined;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        controls = animate(0, target, { duration: 1.4, ease: EASE, onUpdate: render });
       },
-    });
-    return () => controls.stop();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inView, reduce, value]);
+      { rootMargin: "0px 0px -40px 0px" },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      controls?.stop();
+      el.textContent = value;
+    };
+  }, [value, reduce]);
 
   return (
-    <span ref={ref} className={className} aria-label={value}>
-      <span aria-hidden="true">{display}</span>
+    <span ref={ref} className={className}>
+      {value}
     </span>
   );
 }

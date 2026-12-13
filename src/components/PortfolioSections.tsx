@@ -10,6 +10,7 @@ import { projects, skills, executiveEducation, education } from "../data";
 import { caseStudies } from "../case-studies";
 import { CountUp, Reveal } from "./motion";
 import { EASE } from "./motion-utils";
+import type { PostCard } from "../lib/posts";
 
 const heroLines = [
   { words: ["Engineering", "AI"], accent: false },
@@ -414,6 +415,44 @@ export function ExpertiseSection() {
             </p>
           </div>
         </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export function LatestWriting({ posts }: { posts: PostCard[] }) {
+  return (
+    <section id="writing" className="portfolio-section writing-teaser">
+      <div className="portfolio-container">
+        <Reveal className="section-heading">
+          <div>
+            <p className="eyebrow">Writing &amp; research</p>
+            <h2>
+              Notes from the work.
+              <br />
+              <span>Evidence over opinion.</span>
+            </h2>
+          </div>
+          <a href="/writing/" className="text-link">
+            All writing <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+        </Reveal>
+        <div className="post-grid">
+          {posts.slice(0, 3).map((post, i) => (
+            <Reveal as="article" key={post.url} className="post-card" delay={i * 0.06}>
+              <a href={post.url} className="post-card-link" data-spotlight>
+                <p className="eyebrow">
+                  {post.type} · {post.date}
+                </p>
+                <h3>{post.title}</h3>
+                <p>{post.description}</p>
+                <span className="post-card-meta">
+                  {post.minutes} min read <ArrowUpRight size={14} aria-hidden="true" />
+                </span>
+              </a>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

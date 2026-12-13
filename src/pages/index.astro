@@ -1,0 +1,25 @@
+---
+import Base from "../layouts/Base.astro";
+import App from "../App";
+import { getPosts, toCard } from "../lib/posts";
+import { ids, SITE } from "../lib/site";
+
+const latest = (await getPosts()).slice(0, 3).map(toCard);
+const site = Astro.site!;
+const jsonLd = [
+  {
+    "@type": "ProfilePage",
+    "@id": `${new URL("/", site).href}#profile`,
+    url: new URL("/", site).href,
+    name: SITE.title,
+    description: SITE.description,
+    isPartOf: { "@id": ids(site).website },
+    mainEntity: { "@id": ids(site).person },
+    inLanguage: SITE.locale,
+  },
+];
+---
+
+<Base type="profile" jsonLd={jsonLd}>
+  <App client:load latest={latest} />
+</Base>

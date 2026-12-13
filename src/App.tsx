@@ -20,7 +20,8 @@ import {
   proofMetrics,
   availability,
 } from "./data";
-import { Hero, WorkSection, ExpertiseSection } from "./components/PortfolioSections";
+import { Hero, WorkSection, ExpertiseSection, LatestWriting } from "./components/PortfolioSections";
+import type { PostCard } from "./lib/posts";
 import { CountUp, Reveal, ScrollProgress } from "./components/motion";
 import { EASE, useSpotlight } from "./components/motion-utils";
 
@@ -56,18 +57,57 @@ function LinkedinIcon({ size = 18 }: { size?: number }) {
 
 /* ──────────────────── Navbar ──────────────────── */
 
-const navLinks = ["projects", "experience", "skills", "contact"];
-const navLabels: Record<string, string> = { projects: "Work", experience: "Experience", skills: "Expertise", contact: "Contact" };
+const sectionLinks = ["projects", "experience", "skills", "contact"];
+const navLabels: Record<string, string> = { projects: "Work", experience: "Experience", skills: "Expertise", contact: "Contact", writing: "Writing" };
 
-function Navbar({ theme, toggleTheme }: { theme: string; toggleTheme: () => void }) {
+/**
+ * The theme class is set before first paint by an inline script in
+ * Base.astro. The toggle flips it in the DOM; the sun/moon icons switch
+ * through CSS, so server and client markup always match.
+ */
+function toggleTheme() {
+  const dark = !document.documentElement.classList.contains("dark");
+  document.documentElement.classList.toggle("dark", dark);
+  try {
+    localStorage.setItem("theme", dark ? "dark" : "light");
+  } catch {
+    /* storage unavailable: the choice lasts for this page only */
+  }
+}
+
+function ThemeIcon({ size }: { size: number }) {
+  return (
+    <>
+      <Moon size={size} className="theme-icon-moon" aria-hidden="true" />
+      <Sun size={size} className="theme-icon-sun" aria-hidden="true" />
+    </>
+  );
+}
+
+type NavbarProps = {
+  /** "home" links to in-page sections; other pages link back to /#section. */
+  page?: "home" | "writing" | "other";
+  /** Show the Writing link (only once something is published). */
+  showWriting?: boolean;
+};
+
+export function Navbar({ page = "home", showWriting = false }: NavbarProps) {
+  const isHome = page === "home";
+  const navLinks = showWriting
+    ? ["projects", "experience", "writing", "skills", "contact"]
+    : sectionLinks;
+  const hrefFor = (link: string) =>
+    link === "writing" ? "/writing/" : isHome ? `#${link}` : `/#${link}`;
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
+  const [activeSection, setActiveSection] = useState(page === "writing" ? "writing" : "");
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handler);
+    handler();
+    window.addEventListener("scroll", handler, { passive: true });
+    if (!isHome) return () => window.removeEventListener("scroll", handler);
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -77,7 +117,7 @@ function Navbar({ theme, toggleTheme }: { theme: string; toggleTheme: () => void
       },
       { rootMargin: "-40% 0px -55% 0px" }
     );
-    navLinks.forEach((id) => {
+    sectionLinks.forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
@@ -86,7 +126,7 @@ function Navbar({ theme, toggleTheme }: { theme: string; toggleTheme: () => void
       window.removeEventListener("scroll", handler);
       observer.disconnect();
     };
-  }, []);
+  }, [isHome]);
 
   // Close the drawer when desktop navigation replaces it, releasing scroll lock.
   useEffect(() => {
@@ -148,7 +188,7 @@ function Navbar({ theme, toggleTheme }: { theme: string; toggleTheme: () => void
         <ScrollProgress />
         <div className="page-container h-16 flex items-center justify-between">
           <a
-            href="#"
+            href={isHome ? "#top" : "/"}
             className="text-text-bright font-semibold text-lg tracking-tight"
             aria-label="MT / Mohd Talib - Home"
           >
@@ -160,7 +200,7 @@ function Navbar({ theme, toggleTheme }: { theme: string; toggleTheme: () => void
             {navLinks.map((link) => (
               <a
                 key={link}
-                href={`#${link}`}
+                href={hrefFor(link)}
                 className={`relative px-3 py-1.5 text-sm transition-colors rounded-lg ${
                   activeSection === link
                     ? "text-text-bright"
@@ -195,7 +235,7 @@ function Navbar({ theme, toggleTheme }: { theme: string; toggleTheme: () => void
                 className="p-1.5 rounded-lg text-text-dim hover:text-text-bright hover:bg-bg-card transition-all mr-0.5 cursor-pointer"
                 aria-label="Toggle dark mode"
               >
-                {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
+                <ThemeIcon size={15} />
               </button>
               <a
                 href={personal.github}
@@ -283,7 +323,7 @@ function Navbar({ theme, toggleTheme }: { theme: string; toggleTheme: () => void
                 {navLinks.map((link) => (
                   <a
                     key={link}
-                    href={`#${link}`}
+                    href={hrefFor(link)}
                     onClick={() => setMobileOpen(false)}
                     className={`px-3 py-3 text-base rounded-lg transition-colors ${
                       activeSection === link
@@ -347,7 +387,7 @@ function Navbar({ theme, toggleTheme }: { theme: string; toggleTheme: () => void
                     className="inline-flex items-center justify-center w-10 h-10 rounded-lg text-text-dim hover:text-text-bright hover:bg-bg transition-colors border border-border cursor-pointer"
                     aria-label="Toggle dark mode"
                   >
-                    {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+                    <ThemeIcon size={18} />
                   </button>
                 </div>
                 <a
@@ -689,7 +729,7 @@ function ContactSection() {
 
 /* ──────────────────── Footer ──────────────────── */
 
-function Footer() {
+export function Footer() {
   return (
     <footer className="py-8 md:py-10 border-t border-border">
       <div className="page-container">
@@ -749,42 +789,28 @@ function Footer() {
 
 /* ──────────────────── App ──────────────────── */
 
-export default function App() {
+/** Spotlight + motion config for islands outside the home page. */
+export function SiteChrome({ page, showWriting }: NavbarProps) {
   useSpotlight();
-  const [theme, setTheme] = useState(() => {
-    if (typeof window !== "undefined") {
-      const saved = localStorage.getItem("theme");
-      if (saved) return saved;
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      return prefersDark ? "dark" : "light";
-    }
-    return "light";
-  });
+  return (
+    <MotionConfig reducedMotion="user">
+      <Navbar page={page} showWriting={showWriting} />
+    </MotionConfig>
+  );
+}
 
-  useEffect(() => {
-    const root = document.documentElement;
-    if (theme === "dark") {
-      root.classList.add("dark");
-    } else {
-      root.classList.remove("dark");
-    }
-    localStorage.setItem("theme", theme);
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
-  };
-
+export default function App({ latest = [] }: { latest?: PostCard[] }) {
+  useSpotlight();
   return (
     <MotionConfig reducedMotion="user">
     <div className="relative">
-      <a className="skip-link" href="#main-content">Skip to content</a>
-      <Navbar theme={theme} toggleTheme={toggleTheme} />
+      <Navbar page="home" showWriting={latest.length > 0} />
       <main id="main-content">
       <Hero />
       <MetricsStrip />
       <TrustStrip />
       <WorkSection />
+      {latest.length > 0 && <LatestWriting posts={latest} />}
       <ExperienceSection />
       <ExpertiseSection />
       <ContactSection />
