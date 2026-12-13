@@ -442,7 +442,7 @@ function TrustStrip() {
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <p className="eyebrow">Enterprise programs supported</p>
         <ul className="flex flex-wrap gap-x-8 gap-y-3 text-text-bright text-lg font-semibold tracking-tight" aria-label="Enterprise program clients">
-          {["NVIDIA", "ByteDance", "Google"].map(name => <li key={name}>{name}</li>)}
+          {["NVIDIA", "ByteDance", "Google", "Huawei"].map(name => <li key={name}>{name}</li>)}
         </ul>
       </div>
     </div>

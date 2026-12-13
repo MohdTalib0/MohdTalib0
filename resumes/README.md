@@ -95,16 +95,16 @@ metric definitions and the scope of the work. Do not add technologies solely
 because a JD mentions them. Save tailored files separately so the public PDF
 remains the general version.
 
-## Engagement descriptions
+## Role details
 
-Keep engagement wording consistent across HTML, LaTeX, website and prepared
-LinkedIn copy. Agents Only Technologies (Jul 2026 - Present) and TheAgentic AI
-(Nov 2025 - Sep 2026) are labelled **Contract**, reflecting the confirmed
-independent-contractor arrangements. Their dates overlap because the AOT
-engagement began initially part-time while the TheAgentic engagement continued.
-Omdena is labelled
-**Project-based engagement**. Techpile uses **Client Software Delivery** as a
-work-scope descriptor; it does not imply fixed-term or contract employment.
+Keep dates, titles and numbers identical across HTML, LaTeX and the website.
+No role carries an employment-type label. Current dates: Agents Only
+Technologies Sep 2026 - Present; TheAgentic AI Nov 2025 - Sep 2026. Dumroo is
+one entry (Mar - Nov 2025) noting the Sep 2025 promotion to Tech Lead.
+
+The CV and website name the programs' clients (NVIDIA, ByteDance, Google and
+Huawei). LinkedIn keeps them private, so `linkedin-profile.txt` says "top AI
+companies" instead.
 
 ## Evidence definitions and next additions
 

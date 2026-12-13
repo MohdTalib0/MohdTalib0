@@ -1,54 +1,76 @@
 LINKEDIN PROFILE COPY
-Prepared for review; this file does not update LinkedIn.
+The text applied to LinkedIn on 2026-12-13, copied from the "LinkedIn Profile
+Upgrade: Research and Rewrite" doc. This file does not update LinkedIn.
+LinkedIn keeps client names private; the CV and portfolio name them.
+Dates, employment type and location are set in LinkedIn's own fields.
 
 HEADLINE
-Engineering Lead | AI Platforms & Infrastructure | Applied AI Systems | Python, TypeScript
+Engineering Lead: AI Platforms, Security & Reliability · ex-Head of AI | Building production AI for top AI companies | Open-source AI & security research: Wheeldrift, OpenFishh | IIT Kharagpur
 
 ABOUT
-I build AI products and enterprise platforms that improve quality, reduce operating costs and make delivery repeatable. My work combines hands-on Python and TypeScript engineering with architecture, production operations and technical team leadership.
+Most AI systems look great in a demo and break in production. I build the ones that don't, and make them secure enough to trust.
 
-As Engineering Lead on a contract engagement at Agents Only Technologies, part of TP, I lead AI evaluation and media operations platforms supporting programs for NVIDIA, ByteDance and Google. Configurable validation raised NVIDIA program media acceptance from 40% to 95% and reduced manual technical checks approximately 90%. MediaHub supports 10,000+ contributors across projects in 2026, connecting collection, background processing, QA and delivery. AI Arena supports 6,000+ candidates across model comparison, GMR, medical, coding and STEM assessments in 2026, with controlled access and structured scoring.
+I'm an Engineering Lead for AI platforms and former Head of AI, shipping since 2021: agentic systems, evaluation pipelines and full-stack products for top AI companies, US startups and enterprises.
 
-Previously on a contract engagement at TheAgentic AI, I worked on reusable multi-tenant AI systems and Prometheus RCA: an incident investigation platform connecting alerts, service topology, telemetry, code and operational knowledge. Its workflows group cascading failures, compare likely causes, collaborate with engineers and draft evidence-backed postmortems.
+Proof:
+• Raised first-pass client acceptance on an AI data program from 40% to 95%, and automated ~90% of manual technical QA
+• Built Dumroo 2.0, an AI platform for US K-12 schools, in 4 weeks; cut LLM inference costs ~50% with model routing and caching
+• Replaced a black-box RAG system with an auditable SQL + LLM tool-use layer for FDA/CFR compliance work
+• Shipped 30+ production AI platforms across health-tech, reg-tech, ed-tech and B2B SaaS, often with teams of 2
+• Led teams of up to 20 engineers as Head of AI and Tech Lead
 
-At Dumroo, as technical lead for a 20-engineer team, I launched Dumroo 2.0 in four weeks. RAG, hybrid processing and caching cut inference costs 50%. An internal platform automated approximately 90% of manual setup and onboarding work, supporting adoption across six US districts and more than ten schools within six months. Improved response accuracy through adversarial testing, failure-case analysis, prompt refinement and model-parameter tuning.
+What I'm building:
+• Wheeldrift (open source, Rust): a CI gate that catches hijacked package releases before they reach production, starting with PyPI
+• Policy Checker: AI that checks commercial insurance renewals against the expiring policy and cites the exact page and quote for every finding; in my evaluation it invented 0 values across 57 must-be-absent fields
+• OpenFishh: a persistent society of 1,200 AI agents in 31 domains that read the web daily, debate, and maintain a 38k-belief knowledge graph, graded with intelligence-analysis standards and checked against 1,357 live prediction markets (open-source core)
+• TalPred: an automated equity-alpha research system, from raw data to a validated signal to paper portfolios, with out-of-sample IC 0.092 and its negative results published
+• RCA: agents that turn production alerts into a verified root cause and a suggested fix
 
-I focus on practical engineering decisions: evaluation quality, model economics, tenant isolation, access controls, background jobs, observability and recovery paths. I also develop OpenFishh, an open-source multi-agent research platform with evidence provenance, confidence scoring and auditable reports.
+How I work: architecture to production in weeks, with evals, observability and security built in from day one.
 
-Currently pursuing Technology & AI Leadership at IIT Kharagpur's Partha Ghosh School of Leadership (2026-2027, executive programme, in progress).
+IIT Kharagpur, Technology & AI Leadership (2026-27).
 
-Interested in Senior, Lead and Staff opportunities in AI product engineering, AI platforms and production automation with international teams hiring from India.
+Open to Engineering Lead, Applied / Forward Deployed AI and AI security roles (remote or UAE), and to collaborating on open-source AI security research.
 
-EXPERIENCE WORDING
-Engineering Lead · AI Platforms & Data
-Agents Only Technologies (part of TP) · Contract · Remote
-Jul 2026 - Present
+GitHub: github.com/MohdTalib0 · Portfolio and writing: mohdtalib.netlify.app · mohammad.talib319@gmail.com
 
-Tech Lead · Senior Full Stack AI Engineer
-TheAgentic AI · Contract · Remote
-Nov 2025 - Sep 2026
+EXPERIENCE
+Engineering Lead, AI Platforms & Data · Agents Only Technologies (part of TP)
+I lead architecture and engineering for the AI evaluation, multimodal data and workflow-automation platforms behind AI programs for top AI companies.
+• Raised first-pass client acceptance on a flagship AI data program from 40% to 95%
+• Automated ~90% of manual technical QA with configurable media-validation pipelines
+• Built reusable platforms for contributor onboarding, media processing, QA, delivery and multi-model AI evaluation
+• Set up evaluation workflows: qualification scoring, golden datasets, structured assessment, access controls and reporting
+• Own platform architecture, cloud infrastructure, production reliability and engineering standards; lead the platform engineering team
 
-Software Engineer & Data Analyst
-Techpile Technology · Client Software Delivery · On-site
-Jul 2023 - Apr 2024
-Scope: Client web applications, .NET Core API performance and reusable frontend components.
+Senior Software Engineer, Tech Lead · TheAgentic
+Led engineering across an applied AI company's production platforms, shipping each end-to-end in 2-3 weeks with a 2-engineer team.
+• Reg-tech: replaced an unreliable black-box RAG system with a deterministic SQL + LLM tool-use layer, making FDA/CFR compliance workflows auditable
+• Health-tech: built an async vision + LLM pipeline for medical image analysis and automated insight reports
+• Workplace well-being: co-built an audio-native, multi-tenant platform that turns spoken experiences into structured signals and an anonymised Org Health Map for enterprise leaders
+• B2B SaaS: rewrote a failing production platform end-to-end in 2 weeks, eliminating critical failures
+Stack: FastAPI, Next.js, PostgreSQL, async pipelines, vector retrieval, multi-tenant RBAC
 
-Machine Learning Engineer · Data Engineering Lead
-Omdena · Project-based engagement · Remote
-Mar 2023 - Jul 2023
+Dumroo.ai
+Senior Software Engineer, Tech Lead (Sep - Nov 2025)
+Led engineering for an AI learning and assessment platform for US K-12 schools.
+• Built Dumroo 2.0 from scratch in 4 weeks (Next.js, TypeScript, Supabase)
+• Doubled insight accuracy and cut LLM inference costs ~50% with RAG, model routing and response caching
+• Shipped AI analytics and personalised-learning engines that drew inbound interest from 10+ US school districts and onboarded 3 schools
+• Automated school onboarding, cutting setup time per school 10x
+• Hired engineers, ran sprints and worked directly with US school administrators
+Senior Full Stack AI Engineer (Mar - Sep 2025)
+Built the platform's first AI features and its core full-stack architecture; promoted to Tech Lead.
 
-FEATURED ITEMS
-1. Portfolio and case studies: https://mohdtalib.netlify.app/#projects
-   Caption: MediaHub, Prometheus RCA and Dumroo - business outcomes, implementation and engineering decisions.
-   Use this caption after the updated portfolio is deployed.
-2. OpenFishh: https://github.com/MohdTalib0/OpenFishh
-   Caption: Open-source multi-agent research with sourced claims, confidence scoring and auditable reports.
-3. General resume: https://mohdtalib.netlify.app/Mohd_Talib_Resume.pdf
-   Use this link after the regenerated PDF is deployed.
+Head of AI & Engineering · CodeSpaze
+• Led a 20-person team across AI engineering, web, design, content and marketing
+• Ran AI, ML and web programmes; grew brand reach 10x, with 10,000+ applications in 2 months
+• Built and deployed full-stack AI projects and internal automation tools; mentored interns in Python, data science and web development
 
-SKILLS TO PRIORITIZE
-Python, TypeScript, Software Architecture, AI Evaluation, FastAPI, React, Next.js, PostgreSQL, LangGraph, Enterprise Integration, Technical Leadership, AWS, CI/CD, Observability.
+Senior Software Engineer & Data Analyst · Techpile Technology (Jul 2023 - Apr 2024)
+Built SQL and .NET data pipelines, APIs and microservices for analytics products; automated data validation and integrated pre-trained ML models.
 
-FIRST TECHNICAL POST
-Topic: How configurable validation improved NVIDIA program media acceptance from 40% to 95%.
-Explain the quality rules, processing workflow, human review boundary and measurement period. Distinguish program acceptance from MediaHub's submission counts. Link to the case study when published.
+Machine Learning Engineer · Omdena (Mar - Jul 2023)
+Led a distributed team of data and ML engineers on a collaborative AI project.
+
+Software Engineer · CodeSpaze (2021): existing entry kept, grouped under CodeSpaze with Head of AI.

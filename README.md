@@ -4,7 +4,7 @@
 
 # Mohd Talib
 
-**Engineering Lead · AI Platforms & Infrastructure · Applied AI Systems**
+**Engineering Lead · AI Platforms, Security & Reliability · ex-Head of AI**
 
 I build AI products and enterprise platforms that improve quality, reduce operating costs and make delivery repeatable.
 NVIDIA program acceptance: 40% to 95%. Manual technical checks: approximately 90% lower. Dumroo inference costs: 50% lower.
@@ -25,7 +25,7 @@ NVIDIA program acceptance: 40% to 95%. Manual technical checks: approximately 90
 
 ### About Me
 
-Engineering Lead at **Agents Only Technologies** (part of TP.ai Data Services), on a contract engagement. I lead platform delivery for AI evaluation, media collection, annotation, QA, and operations supporting programs for NVIDIA, ByteDance, and Google. Previously a Technical Lead on a contract engagement at **TheAgentic AI**, Technical Lead at **Dumroo.ai**, Head of AI at **CodeSpaze**, and ML Engineer / Data Engineering Lead on a project-based engagement at **Omdena**.
+Engineering Lead at **Agents Only Technologies** (part of TP.ai Data Services). I lead platform delivery for AI evaluation, media collection, annotation, QA, and operations supporting programs for NVIDIA, ByteDance, Google and Huawei. Previously Technical Lead at **TheAgentic AI** and **Dumroo.ai**, Head of AI at **CodeSpaze**, and ML Engineer / Data Engineering Lead at **Omdena**. Outside work I publish open-source research in AI security, multi-agent systems and quantitative finance.
 
 I turn program requirements into reusable systems with measurable improvements in acceptance, review effort, and reliability.
 
@@ -39,7 +39,7 @@ I turn program requirements into reusable systems with measurable improvements i
 ```
   5+  years building production systems
  30+  products shipped end-to-end
- 20   engineers in teams led
+ 20+  engineers in teams led
  15+  countries collaborated
  95%  NVIDIA program media acceptance, up from 40%
 ~90%  fewer manual technical checks through MediaHub
@@ -55,10 +55,11 @@ I turn program requirements into reusable systems with measurable improvements i
 
 ### What I'm Shipping Now
 
-- **Engineering Lead at [Agents Only Technologies](https://www.agentsonly.com/)** (Contract) — building MediaHub (10,000+ contributors across projects in 2026) and AI Arena for enterprise AI data and evaluation programs
+- **Engineering Lead at [Agents Only Technologies](https://www.agentsonly.com/)** — building MediaHub (10,000+ contributors across projects in 2026) and AI Arena for enterprise AI data and evaluation programs
 - **MediaHub** — configurable media validation and QA raised acceptance from 40% to 95% on NVIDIA programs and removed approximately 90% of manual checks
 - **AI Arena** — 6,000+ candidates across model comparison, GMR, medical, coding and STEM assessments in 2026, with controlled access and structured scoring
-- **[HumanizingLabs](https://humanizing-labs.vercel.app/)** — a multi-agent research system across 31 knowledge domains, with sourced memory, structured debate and auditable reports
+- **[Wheeldrift](https://github.com/MohdTalib0/wheeldrift)** — an open-source Rust CI gate that catches hijacked PyPI releases before they reach production
+- **[OpenFishh](https://github.com/MohdTalib0/OpenFishh)** — research on whether 1,200 LLM agents reading the live web can stay grounded and calibrated, checked against 1,357 live prediction markets
 - Previously built an **RCA investigation platform** at TheAgentic AI connecting service topology, telemetry, code, Notion, Grafana, Slack, GitHub, Prometheus, and Jira to route evidence-backed likely causes to human owners
 
 ---
@@ -69,11 +70,13 @@ I turn program requirements into reusable systems with measurable improvements i
 | --- | --- | --- |
 | **MediaHub** | NVIDIA program acceptance rose from 40% to 95%; manual technical checks fell approximately 90% | Configurable validation, background processing, project-scoped access, reviewer queues, retries and recovery |
 | **Prometheus RCA** | Connected fragmented incident evidence into investigation and postmortem workflows | Alert correlation, service topology, hypothesis comparison, engineer clarification, workspace isolation and controlled publishing |
-| **Dumroo 2.0** | 50% lower inference costs; delivery in four weeks; adoption across six US districts and 10+ schools in six months | RAG, hybrid processing, caching, an internal platform automating ~90% of manual setup and onboarding work, and leadership of 20 engineers |
+| **Dumroo 2.0** | 50% lower inference costs; delivery in four weeks; adoption across six US districts and 10+ schools in six months | RAG, hybrid processing, caching, an internal platform automating ~90% of manual setup and onboarding work, and leadership of 20+ engineers |
 
 The portfolio presents the problem, implementation, engineering decisions and results for these projects.
 
-**[OpenFishh](https://github.com/MohdTalib0/OpenFishh)** is my open-source multi-agent research platform: sourced claims, confidence scoring, contradiction handling, knowledge graphs and auditable reports. `Python` `FastAPI` `React` `SQLite` `Docker`
+**[OpenFishh](https://github.com/MohdTalib0/OpenFishh)** is my multi-agent research system: 1,200 agents in 31 domains read the live web daily for six weeks, building a 38k-belief knowledge graph with provenance and NATO Admiralty grading, calibrated against 1,357 live prediction-market contracts. The repo is its open-source core. `Python` `FastAPI` `React` `PostgreSQL`
+
+**[Wheeldrift](https://github.com/MohdTalib0/wheeldrift)** is my open-source supply-chain security tool: a Rust CI gate that reads PyPI wheels without installing them, compares each upgrade with the last trusted release, and flags new startup hooks, native code, or network and process use on import. `Rust` `GitHub Actions`
 
 ---
 
@@ -83,7 +86,7 @@ The portfolio presents the problem, implementation, engineering decisions and re
 <tr>
 <td width="50%">
 
-**[Writely](https://wrively.com)** &nbsp; [![Live](https://img.shields.io/badge/Live-000?style=flat-square&logo=vercel)](https://wrively.com) [![Code](https://img.shields.io/badge/Code-181717?style=flat-square&logo=github)](https://github.com/MohdTalib0/FounderX)
+**[Wrively](https://wrively.com)** &nbsp; [![Live](https://img.shields.io/badge/Live-000?style=flat-square&logo=vercel)](https://wrively.com) [![Code](https://img.shields.io/badge/Code-181717?style=flat-square&logo=github)](https://github.com/MohdTalib0/FounderX)
 
 AI writing assistant that learns your voice. Builds your voice profile once, writes from it forever. Topic to post in under 3 minutes.
 
@@ -105,7 +108,7 @@ Legal evidence organization. Collects chats, documents, and financial records in
 
 **[TalPred AI](https://github.com/MohdTalib0/TalPred-AI)** &nbsp; [![Code](https://img.shields.io/badge/Code-181717?style=flat-square&logo=github)](https://github.com/MohdTalib0/TalPred-AI)
 
-Production-grade equity alpha system. Automated daily cross-sectional predictions, paper trading, monitoring dashboard, and calibration tracking.
+Quant research: ranks S&P 500 stocks by 5-day return against SPY. Out-of-sample IC 0.092 on 7,516 unseen rows, positive in 11 of 11 sectors, with walk-forward validation and negative results published.
 
 `XGBoost` `PostgreSQL` `Redis` `MLflow` `React`
 
@@ -123,11 +126,11 @@ AI-driven learning & assessment platform for US K-12 schools. Built from scratch
 <tr>
 <td width="50%">
 
-**[Fundalytics](https://fundalytics.netlify.app)** &nbsp; [![Live](https://img.shields.io/badge/Live-000?style=flat-square&logo=netlify)](https://fundalytics.netlify.app) [![Code](https://img.shields.io/badge/Code-181717?style=flat-square&logo=github)](https://github.com/MohdTalib0/Fundalytics)
+**[Policy Checker](https://policy-ops.vercel.app)** &nbsp; [![Live](https://img.shields.io/badge/Live-000?style=flat-square&logo=vercel)](https://policy-ops.vercel.app)
 
-AI platform that discovers, matches, and applies to grants, VC funding, and investment opportunities globally.
+Compares a commercial insurance renewal with the expiring policy and cites the exact page and quote for every finding. Invented 0 values across 57 must-be-absent fields in evaluation.
 
-`React` `AI/ML` `PostgreSQL`
+`LLM Extraction` `Citations` `Evaluation`
 
 </td>
 <td width="50%">

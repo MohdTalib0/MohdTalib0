@@ -18,7 +18,7 @@ const highlights = [
     metricLabel: "NVIDIA program acceptance",
     secondary: "~90% fewer manual technical checks · 10,000+ contributors across projects in 2026",
     summary:
-      "A reusable audio and video operations platform for programs supporting NVIDIA, ByteDance and Google. Configurable validation connects contributor uploads to technical QA, review and delivery.",
+      "A reusable audio and video operations platform for programs supporting NVIDIA, ByteDance, Google and Huawei. Configurable validation connects contributor uploads to technical QA, review and delivery.",
     flow: ["Collect", "Validate", "Review", "Deliver"],
   },
   {
@@ -42,7 +42,7 @@ const highlights = [
     metricLabel: "lower inference costs",
     secondary: "6 US districts · 10+ schools in 6 months",
     summary:
-      "An AI learning and assessment platform launched in four weeks. RAG, hybrid processing and caching reduced model costs; an internal platform automated approximately 90% of manual setup and onboarding work.",
+      "An AI learning and assessment platform launched in four weeks. RAG, model routing and caching doubled insight accuracy and halved model costs; an internal platform cut school onboarding time 10x.",
     flow: ["Onboard", "Retrieve", "Route", "Evaluate"],
   },
 ];
@@ -107,7 +107,7 @@ export function Hero() {
             <div className="brief-footer">
               <span className="eyebrow">Current role</span>
               <p>
-                Engineering Lead · Contract
+                Engineering Lead
                 <br />
                 <strong>Agents Only Technologies</strong>
                 <span>Part of TP</span>
@@ -122,7 +122,7 @@ export function Hero() {
 
 export function WorkSection() {
   const additional = projects.filter(
-    (p) => p.name === "AI Arena" || p.name === "OpenFishh",
+    (p) => ["AI Arena", "OpenFishh", "Wheeldrift", "TalPred AI"].includes(p.name),
   );
   const other = projects.filter(
     (p) =>
@@ -206,8 +206,12 @@ export function WorkSection() {
             <article key={project.name} className="supporting-project">
               <p className="eyebrow">
                 {project.name === "OpenFishh"
-                  ? "Open source"
-                  : "Evaluation systems"}
+                  ? "Open-source research"
+                  : project.name === "Wheeldrift"
+                    ? "Open-source security"
+                    : project.name === "TalPred AI"
+                      ? "Quant research"
+                      : "Evaluation systems"}
               </p>
               <h3>{project.name}</h3>
               <p>{project.description}</p>
