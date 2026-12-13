@@ -5,6 +5,7 @@ import {
   ExternalLink,
   GraduationCap,
 } from "lucide-react";
+import { Fragment } from "react";
 import { motion } from "framer-motion";
 import { projects, skills, executiveEducation, education } from "../data";
 import { caseStudies } from "../case-studies";
@@ -78,21 +79,25 @@ export function Hero() {
         </motion.div>
         <div className="hero-layout">
           <div>
-            <h1 aria-label="Engineering AI for production.">
+            {/* Real spaces between words and lines, so the heading's text
+                reads "Engineering AI for production." to crawlers. */}
+            <h1>
               {heroLines.map((line, li) => (
                 <span
                   key={li}
                   className={`hero-line ${line.accent ? "hero-accent" : ""}`}
-                  aria-hidden="true"
                 >
+                  {li > 0 && " "}
                   {line.words.map((word, wi) => (
-                    <motion.span
-                      key={word}
-                      className="hero-word"
-                      {...rise(0.08 + (li * 2 + wi) * 0.09)}
-                    >
-                      {word}
-                    </motion.span>
+                    <Fragment key={word}>
+                      {wi > 0 && " "}
+                      <motion.span
+                        className="hero-word"
+                        {...rise(0.08 + (li * 2 + wi) * 0.09)}
+                      >
+                        {word}
+                      </motion.span>
+                    </Fragment>
                   ))}
                 </span>
               ))}

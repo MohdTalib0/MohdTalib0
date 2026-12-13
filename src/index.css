@@ -88,8 +88,7 @@
 .hero-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: center; gap: 64px; }
 .hero-layout h1 { font-size: clamp(42px, 5.7vw, 78px); font-weight: 650; letter-spacing: -.065em; line-height: 1.04; color: var(--color-text-bright); }
 .hero-layout h1 .hero-line { display: block; }
-.hero-layout h1 .hero-word { display: inline-block; margin-right: .2em; will-change: transform; }
-.hero-layout h1 .hero-word:last-child { margin-right: 0; }
+.hero-layout h1 .hero-word { display: inline-block; will-change: transform; }
 .hero-layout h1 .hero-accent { color: var(--color-accent); }
 .hero-position { margin-top: 24px; font-size: 14px; font-weight: 600; color: var(--color-text-bright); }
 .hero-description { margin-top: 16px; max-width: 51ch; font-size: 16px; line-height: 1.85; text-wrap: pretty; }

@@ -27,8 +27,11 @@ export async function getPosts(): Promise<Post[]> {
 
 export const postUrl = (post: Post) => `/writing/${post.id}/`;
 
-export const slugifyTag = (tag: string) =>
-  tag.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+/** URL-safe tag slug; tags in other scripts keep their own letters. */
+export const slugifyTag = (tag: string) => {
+  const ascii = tag.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  return ascii || tag.trim().toLowerCase().replace(/[\s/?#]+/g, "-");
+};
 
 export const tagUrl = (tag: string) => `/writing/tags/${slugifyTag(tag)}/`;
 
@@ -58,6 +61,19 @@ export const toCard = (post: Post) => ({
 });
 export type PostCard = ReturnType<typeof toCard>;
 
-/** Markdown body without MDX import/export lines, for plain-text outputs. */
-export const stripMdx = (body?: string) =>
-  (body ?? "").replace(/^(import|export)\s.*$/gm, "").replace(/\n{3,}/g, "\n\n").trim();
+/**
+ * Markdown body without MDX import/export statements, for plain-text
+ * outputs. Lines inside fenced code blocks are kept as written.
+ */
+export function stripMdx(body?: string) {
+  let inFence = false;
+  return (body ?? "")
+    .split("\n")
+    .filter((line) => {
+      if (/^\s*(```|~~~)/.test(line)) inFence = !inFence;
+      return inFence || !/^(import|export)\s/.test(line);
+    })
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}

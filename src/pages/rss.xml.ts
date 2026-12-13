@@ -16,7 +16,6 @@ export async function GET(context: APIContext) {
       pubDate: post.data.date,
       link: postUrl(post),
       categories: [TYPE_LABEL[post.data.type], ...post.data.tags],
-      author: SITE.author,
     })),
     customData: `<language>en</language>`,
   });

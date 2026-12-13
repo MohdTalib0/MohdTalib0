@@ -563,11 +563,11 @@ function ExperienceSection() {
                   </div>
                 </button>
 
+                <div id={`exp-${i}-detail`}>
                 <AnimatePresence initial={false}>
                   {expanded === i && (
                     <motion.div
                       key="detail"
-                      id={`exp-${i}-detail`}
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
@@ -606,6 +606,7 @@ function ExperienceSection() {
                     </motion.div>
                   )}
                 </AnimatePresence>
+                </div>
                 </div>
               </motion.div>
             ))}
