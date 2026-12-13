@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, AnimatePresence, MotionConfig } from "framer-motion";
+import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 import {
   ArrowUpRight,
   Mail,
@@ -21,6 +21,8 @@ import {
   availability,
 } from "./data";
 import { Hero, WorkSection, ExpertiseSection } from "./components/PortfolioSections";
+import { CountUp, Reveal, ScrollProgress } from "./components/motion";
+import { EASE, useSpotlight } from "./components/motion-utils";
 
 /* ──────────────────── Inline brand icons ──────────────────── */
 
@@ -49,36 +51,6 @@ function LinkedinIcon({ size = 18 }: { size?: number }) {
     >
       <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
     </svg>
-  );
-}
-
-/* ──────────────────── Helpers ──────────────────── */
-
-function Section({
-  id,
-  children,
-  className = "",
-}: {
-  id: string;
-  children: React.ReactNode;
-  className?: string;
-}) {
-  const ref = useRef<HTMLElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
-
-  return (
-    <section
-      ref={ref}
-      id={id}
-      className={`relative ${className}`}
-      style={{
-        opacity: isInView ? 1 : 0,
-        transform: isInView ? "translateY(0)" : "translateY(24px)",
-        transition: "opacity 0.6s ease, transform 0.6s ease",
-      }}
-    >
-      {children}
-    </section>
   );
 }
 
@@ -173,7 +145,8 @@ function Navbar({ theme, toggleTheme }: { theme: string; toggleTheme: () => void
             : ""
         }`}
       >
-        <div className="max-w-6xl mx-auto px-5 md:px-6 h-16 flex items-center justify-between">
+        <ScrollProgress />
+        <div className="page-container h-16 flex items-center justify-between">
           <a
             href="#"
             className="text-text-bright font-semibold text-lg tracking-tight"
@@ -188,13 +161,22 @@ function Navbar({ theme, toggleTheme }: { theme: string; toggleTheme: () => void
               <a
                 key={link}
                 href={`#${link}`}
-                className={`px-3 py-1.5 text-sm transition-colors rounded-lg hover:bg-bg-card ${
+                className={`relative px-3 py-1.5 text-sm transition-colors rounded-lg ${
                   activeSection === link
-                    ? "text-text-bright bg-bg-card"
+                    ? "text-text-bright"
                     : "text-text hover:text-text-bright"
                 }`}
+                aria-current={activeSection === link ? "true" : undefined}
               >
-                {navLabels[link]}
+                {activeSection === link && (
+                  <motion.span
+                    layoutId="nav-pill"
+                    className="nav-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative">{navLabels[link]}</span>
               </a>
             ))}
             <a
@@ -401,19 +383,20 @@ function Navbar({ theme, toggleTheme }: { theme: string; toggleTheme: () => void
 function MetricsStrip() {
   return (
     <div className="relative border-y border-border bg-bg-card/40">
-      <div className="max-w-6xl mx-auto px-5 md:px-6 py-8 md:py-10 grid grid-cols-2 md:grid-cols-4 gap-y-7 md:gap-y-8 gap-x-5 md:gap-x-6">
+      <div className="page-container py-8 md:py-10 grid grid-cols-2 md:grid-cols-4 gap-y-7 md:gap-y-8 gap-x-5 md:gap-x-6">
         {proofMetrics.map((m, i) => (
           <motion.div
             key={m.label}
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: i * 0.05 }}
+            transition={{ delay: i * 0.08, duration: 0.6, ease: EASE }}
             className="relative"
           >
-            <div className="tnum text-3xl md:text-4xl font-extrabold text-text-bright tracking-tight leading-none mb-2">
-              {m.value}
-            </div>
+            <CountUp
+              value={m.value}
+              className="block tnum text-3xl md:text-[2.6rem] font-extrabold text-text-bright tracking-tight leading-none mb-2.5"
+            />
             <div className="text-[11px] uppercase tracking-wider text-accent font-semibold mb-1">
               {m.label}
             </div>
@@ -438,11 +421,21 @@ function MetricsStrip() {
 
 function TrustStrip() {
   return (
-    <div className="px-5 md:px-6 py-6 border-b border-border">
-      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div className="py-6 border-b border-border">
+      <div className="page-container flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <p className="eyebrow">Enterprise programs supported</p>
-        <ul className="flex flex-wrap gap-x-8 gap-y-3 text-text-bright text-lg font-semibold tracking-tight" aria-label="Enterprise program clients">
-          {["NVIDIA", "ByteDance", "Google", "Huawei"].map(name => <li key={name}>{name}</li>)}
+        <ul className="trust-list" aria-label="Enterprise program clients">
+          {["NVIDIA", "ByteDance", "Google", "Huawei"].map((name, i) => (
+            <motion.li
+              key={name}
+              initial={{ opacity: 0, y: 8 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 + i * 0.07, duration: 0.5, ease: EASE }}
+            >
+              {name}
+            </motion.li>
+          ))}
         </ul>
       </div>
     </div>
@@ -455,9 +448,9 @@ function ExperienceSection() {
   const [expanded, setExpanded] = useState<number | null>(0);
 
   return (
-    <Section id="experience" className="py-16 md:py-24 px-5 md:px-6">
-      <div className="max-w-6xl mx-auto">
-        <div className="section-heading"><div><p className="eyebrow">02 / Experience</p><h2>Technical leadership.<br /><span>Hands-on delivery.</span></h2></div><p>Architecture, product delivery and engineering ownership across AI and enterprise systems.</p></div>
+    <section id="experience" className="portfolio-section experience-section">
+      <div className="portfolio-container">
+        <Reveal className="section-heading"><div><p className="eyebrow">02 / Experience</p><h2>Technical leadership.<br /><span>Hands-on delivery.</span></h2></div><p>Architecture, product delivery and engineering ownership across AI and enterprise systems.</p></Reveal>
 
         <div className="relative">
           <div className="timeline-spine absolute left-[18px] top-4 bottom-4 w-px hidden md:block" />
@@ -466,33 +459,29 @@ function ExperienceSection() {
             {experience.map((exp, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, x: -16 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.06 }}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "0px 0px -40px 0px" }}
+                transition={{ delay: Math.min(i, 4) * 0.05, duration: 0.55, ease: EASE }}
                 className="relative md:pl-12"
               >
                 <div
-                  className={`absolute left-[14px] top-6 w-[9px] h-[9px] rounded-full border-2 hidden md:block ${
-                    exp.current
-                      ? "bg-green border-green shadow-[0_0_8px_rgba(85,122,65,0.45)]"
-                      : "bg-bg border-border"
-                  }`}
+                  className={`timeline-dot hidden md:block ${exp.current ? "is-current" : ""} ${expanded === i ? "is-open" : ""}`}
                   aria-hidden="true"
                 />
 
+                <div
+                  className={`exp-card ${exp.current ? "is-current" : ""} ${expanded === i ? "is-open" : ""}`}
+                  data-spotlight
+                >
                 <button
                   type="button"
                   aria-expanded={expanded === i}
                   aria-controls={`exp-${i}-detail`}
-                  className={`card-glow w-full text-left rounded-xl bg-bg-card border overflow-hidden transition-all hover:bg-bg-card-hover ${
-                    exp.current
-                      ? "border-accent/25 shadow-[0_0_0_1px_rgba(184,102,45,0.10),0_4px_32px_rgba(184,102,45,0.05)]"
-                      : "border-border"
-                  }`}
+                  className="exp-toggle"
                   onClick={() => setExpanded(expanded === i ? null : i)}
                 >
-                  <div className="p-5 flex flex-col sm:flex-row items-start sm:justify-between gap-4">
+                  <div className="p-5 md:px-6 flex flex-col sm:flex-row items-start sm:justify-between gap-4">
                     <div className="flex-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2 mb-1">
                         <h3 className="text-text-bright font-semibold text-base">
@@ -525,23 +514,27 @@ function ExperienceSection() {
                       </span>
                       <ChevronRight
                         size={16}
-                        className={`text-text-dim transition-transform duration-200 ${
-                          expanded === i ? "rotate-90" : ""
+                        className={`text-text-dim transition-transform duration-300 ${
+                          expanded === i ? "rotate-90 text-accent" : ""
                         }`}
                         aria-hidden="true"
                       />
                     </div>
                   </div>
+                </button>
 
+                <AnimatePresence initial={false}>
                   {expanded === i && (
                     <motion.div
+                      key="detail"
                       id={`exp-${i}-detail`}
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
-                      transition={{ duration: 0.25 }}
-                      className="px-5 pb-5"
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.35, ease: EASE }}
+                      className="overflow-hidden"
                     >
-                      <div className="border-t border-border pt-4">
+                      <div className="mx-5 md:mx-6 pb-5 border-t border-border pt-4">
                         <ul className="space-y-2 mb-4">
                           {exp.bullets.map((bullet, j) => (
                             <li
@@ -572,13 +565,14 @@ function ExperienceSection() {
                       </div>
                     </motion.div>
                   )}
-                </button>
+                </AnimatePresence>
+                </div>
               </motion.div>
             ))}
           </div>
         </div>
       </div>
-    </Section>
+    </section>
   );
 }
 
@@ -591,9 +585,9 @@ function ExperienceSection() {
 
 function ContactSection() {
   return (
-    <Section id="contact" className="py-16 md:py-24 px-5 md:px-6">
-      <div className="max-w-3xl mx-auto">
-        <div className="relative p-6 sm:p-10 md:p-16 rounded-2xl bg-bg-card border border-border overflow-hidden text-center contact-card-glow">
+    <section id="contact" className="portfolio-section contact-section">
+      <Reveal className="max-w-3xl mx-auto" y={28}>
+        <div className="relative p-6 sm:p-10 md:p-16 rounded-2xl bg-bg-card border border-border overflow-hidden text-center contact-card-glow" data-spotlight>
           <div
             className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-accent/8 blur-[100px] pointer-events-none"
             aria-hidden="true"
@@ -688,8 +682,8 @@ function ContactSection() {
             </div>
           </div>
         </div>
-      </div>
-    </Section>
+      </Reveal>
+    </section>
   );
 }
 
@@ -697,8 +691,8 @@ function ContactSection() {
 
 function Footer() {
   return (
-    <footer className="py-8 md:py-10 px-5 md:px-6 border-t border-border">
-      <div className="max-w-6xl mx-auto">
+    <footer className="py-8 md:py-10 border-t border-border">
+      <div className="page-container">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <div className="text-text-bright font-semibold text-sm mb-1">
@@ -756,6 +750,7 @@ function Footer() {
 /* ──────────────────── App ──────────────────── */
 
 export default function App() {
+  useSpotlight();
   const [theme, setTheme] = useState(() => {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem("theme");
