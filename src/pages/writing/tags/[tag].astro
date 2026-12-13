@@ -1,0 +1,52 @@
+---
+import Page from "../../../layouts/Page.astro";
+import { getPosts, postUrl, slugifyTag, formatDate, isoDate, TYPE_LABEL } from "../../../lib/posts";
+import { SITE } from "../../../lib/site";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const tags = new Map<string, string>();
+  posts.forEach((p) => p.data.tags.forEach((t) => tags.set(slugifyTag(t), t)));
+  return [...tags].map(([slug, name]) => ({
+    params: { tag: slug },
+    props: { name, posts: posts.filter((p) => p.data.tags.some((t) => slugifyTag(t) === slug)) },
+  }));
+}
+const { name, posts } = Astro.props;
+---
+
+<Page
+  page="writing"
+  title={`#${name} · ${SITE.writingTitle} · ${SITE.name}`}
+  description={`Writing, research and reports by ${SITE.name} tagged ${name}: ${posts.length} piece${posts.length === 1 ? "" : "s"}.`}
+  noindex={posts.length < 2}
+>
+  <section class="writing-hero">
+    <div class="portfolio-container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span><a href="/writing/">Writing</a><span aria-hidden="true">/</span><span aria-current="page">#{name}</span>
+      </nav>
+      <h1>#{name}</h1>
+    </div>
+  </section>
+  <section class="portfolio-section writing-list-section">
+    <div class="portfolio-container">
+      <ol class="post-list">
+        {posts.map((post) => (
+          <li>
+            <article class="post-row">
+              <div class="post-row-meta">
+                <span class={`type-badge type-${post.data.type}`}>{TYPE_LABEL[post.data.type]}</span>
+                <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+              </div>
+              <div class="post-row-body">
+                <h2><a href={postUrl(post)}>{post.data.title}</a></h2>
+                <p>{post.data.description}</p>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Page>

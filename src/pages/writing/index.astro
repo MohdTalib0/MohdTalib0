@@ -1,0 +1,137 @@
+---
+import Page from "../../layouts/Page.astro";
+import { getPosts, postUrl, tagUrl, formatDate, isoDate, readingMinutes, TYPE_LABEL, TYPE_SCHEMA } from "../../lib/posts";
+import { SITE, ids } from "../../lib/site";
+
+const posts = await getPosts();
+const site = Astro.site!;
+const counts = {
+  all: posts.length,
+  article: posts.filter((p) => p.data.type === "article").length,
+  research: posts.filter((p) => p.data.type === "research").length,
+  report: posts.filter((p) => p.data.type === "report").length,
+};
+const filters = (["all", "article", "research", "report"] as const).filter(
+  (f) => f === "all" || counts[f] > 0,
+);
+const url = new URL("/writing/", site).href;
+const jsonLd = [
+  {
+    "@type": "Blog",
+    "@id": `${url}#blog`,
+    url,
+    name: `${SITE.writingTitle} · ${SITE.name}`,
+    description: SITE.writingDescription,
+    inLanguage: SITE.locale,
+    isPartOf: { "@id": ids(site).website },
+    author: { "@id": ids(site).person },
+    blogPost: posts.map((p) => ({
+      "@type": TYPE_SCHEMA[p.data.type],
+      headline: p.data.title,
+      url: new URL(postUrl(p), site).href,
+      datePublished: p.data.date.toISOString(),
+    })),
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: new URL("/", site).href },
+      { "@type": "ListItem", position: 2, name: "Writing", item: url },
+    ],
+  },
+];
+---
+
+<Page
+  page="writing"
+  title={`${SITE.writingTitle} · ${SITE.name}`}
+  description={SITE.writingDescription}
+  noindex={posts.length === 0}
+  jsonLd={jsonLd}
+>
+  <section class="writing-hero">
+    <div class="portfolio-container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Writing</span>
+      </nav>
+      <h1>Writing <span>&amp; research</span></h1>
+      <p class="writing-lede">
+        Essays, research notes and reports on AI platforms, evaluation, agent reliability,
+        security and quantitative research. Methods, numbers and negative results included.
+      </p>
+      <div class="writing-feeds">
+        <a href="/rss.xml" class="text-link">RSS feed</a>
+        <a href="/llms.txt" class="text-link">llms.txt</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="portfolio-section writing-list-section">
+    <div class="portfolio-container">
+      {
+        posts.length === 0 ? (
+          <div class="empty-state">
+            <p class="eyebrow">Coming soon</p>
+            <h2>The first pieces are being written.</h2>
+            <p>
+              Subscribe to the <a href="/rss.xml">RSS feed</a> to get them when they're published.
+            </p>
+          </div>
+        ) : (
+          <>
+            {filters.length > 2 && (
+              <div class="filter-bar" role="group" aria-label="Filter by type">
+                {filters.map((f) => (
+                  <button type="button" class="filter-chip" data-filter={f} aria-pressed={f === "all" ? "true" : "false"}>
+                    {f === "all" ? "All" : TYPE_LABEL[f] + (f === "research" ? "" : "s")}
+                    <span>{counts[f]}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+            <ol class="post-list">
+              {posts.map((post) => (
+                <li data-type={post.data.type}>
+                  <article class="post-row">
+                    <div class="post-row-meta">
+                      <span class={`type-badge type-${post.data.type}`}>{TYPE_LABEL[post.data.type]}</span>
+                      <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+                      {post.data.draft && <span class="draft-badge">Draft</span>}
+                    </div>
+                    <div class="post-row-body">
+                      <h2>
+                        <a href={postUrl(post)}>{post.data.title}</a>
+                      </h2>
+                      <p>{post.data.description}</p>
+                      <div class="post-row-foot">
+                        <span>{readingMinutes(post)} min read</span>
+                        {post.data.tags.slice(0, 4).map((tag) => (
+                          <a href={tagUrl(tag)} class="tag">
+                            #{tag}
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  </article>
+                </li>
+              ))}
+            </ol>
+          </>
+        )
+      }
+    </div>
+  </section>
+</Page>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>(".filter-chip");
+  chips.forEach((chip) =>
+    chip.addEventListener("click", () => {
+      const f = chip.dataset.filter;
+      chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+      document.querySelectorAll<HTMLElement>(".post-list > li").forEach((li) => {
+        li.hidden = f !== "all" && li.dataset.type !== f;
+      });
+    }),
+  );
+</script>

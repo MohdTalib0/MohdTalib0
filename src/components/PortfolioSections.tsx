@@ -5,8 +5,24 @@ import {
   ExternalLink,
   GraduationCap,
 } from "lucide-react";
+import { Fragment } from "react";
+import { motion } from "framer-motion";
 import { projects, skills, executiveEducation, education } from "../data";
 import { caseStudies } from "../case-studies";
+import { CountUp, Reveal } from "./motion";
+import { EASE } from "./motion-utils";
+import type { PostCard } from "../lib/posts";
+
+const heroLines = [
+  { words: ["Engineering", "AI"], accent: false },
+  { words: ["for", "production."], accent: true },
+];
+
+const rise = (delay: number) => ({
+  initial: { opacity: 0, y: 22, filter: "blur(6px)" },
+  animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+  transition: { duration: 0.8, delay, ease: EASE },
+});
 
 const highlights = [
   {
@@ -18,7 +34,7 @@ const highlights = [
     metricLabel: "NVIDIA program acceptance",
     secondary: "~90% fewer manual technical checks · 10,000+ contributors across projects in 2026",
     summary:
-      "A reusable audio and video operations platform for programs supporting NVIDIA, ByteDance and Google. Configurable validation connects contributor uploads to technical QA, review and delivery.",
+      "A reusable audio and video operations platform for programs supporting NVIDIA, ByteDance, Google and Huawei. Configurable validation connects contributor uploads to technical QA, review and delivery.",
     flow: ["Collect", "Validate", "Review", "Deliver"],
   },
   {
@@ -42,7 +58,7 @@ const highlights = [
     metricLabel: "lower inference costs",
     secondary: "6 US districts · 10+ schools in 6 months",
     summary:
-      "An AI learning and assessment platform launched in four weeks. RAG, hybrid processing and caching reduced model costs; an internal platform automated approximately 90% of manual setup and onboarding work.",
+      "An AI learning and assessment platform launched in four weeks. RAG, model routing and caching doubled insight accuracy and halved model costs; an internal platform cut school onboarding time 10x.",
     flow: ["Onboard", "Retrieve", "Route", "Evaluate"],
   },
 ];
@@ -50,20 +66,43 @@ const highlights = [
 export function Hero() {
   return (
     <section id="top" className="portfolio-hero">
+      <div className="hero-backdrop" aria-hidden="true">
+        <span className="hero-orb hero-orb-a" />
+        <span className="hero-orb hero-orb-b" />
+      </div>
       <div className="portfolio-container">
-        <div className="hero-intro">
+        <motion.div className="hero-intro" {...rise(0)}>
           <p className="eyebrow">Mohd Talib / Engineering Lead</p>
           <span className="availability-note">
             <span aria-hidden="true" /> Open to international opportunities
           </span>
-        </div>
+        </motion.div>
         <div className="hero-layout">
           <div>
+            {/* Real spaces between words and lines, so the heading's text
+                reads "Engineering AI for production." to crawlers. */}
             <h1>
-              Engineering AI
-              <br />
-              <span>for production.</span>
+              {heroLines.map((line, li) => (
+                <span
+                  key={li}
+                  className={`hero-line ${line.accent ? "hero-accent" : ""}`}
+                >
+                  {li > 0 && " "}
+                  {line.words.map((word, wi) => (
+                    <Fragment key={word}>
+                      {wi > 0 && " "}
+                      <motion.span
+                        className="hero-word"
+                        {...rise(0.08 + (li * 2 + wi) * 0.09)}
+                      >
+                        {word}
+                      </motion.span>
+                    </Fragment>
+                  ))}
+                </span>
+              ))}
             </h1>
+            <motion.div {...rise(0.5)}>
             <p className="hero-position">
               AI Platforms &amp; Infrastructure · Applied AI Systems
             </p>
@@ -88,32 +127,47 @@ export function Hero() {
             <p className="hero-location">
               Based in India · Remote collaboration with international teams
             </p>
+            </motion.div>
           </div>
-          <aside className="hero-brief" aria-label="Selected platform work">
+          <motion.aside
+            className="hero-brief"
+            aria-label="Selected platform work"
+            data-spotlight
+            initial={{ opacity: 0, y: 28, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.9, delay: 0.35, ease: EASE }}
+          >
             <div className="brief-header">
               <span className="eyebrow">Selected systems</span>
               <span className="brief-index">01—03</span>
             </div>
             {highlights.map((work, i) => (
-              <a key={work.name} href={`#${work.id}`} className="brief-project">
+              <motion.a
+                key={work.name}
+                href={`#${work.id}`}
+                className="brief-project"
+                initial={{ opacity: 0, x: 14 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: 0.6 + i * 0.1, ease: EASE }}
+              >
                 <span className="brief-number">0{i + 1}</span>
                 <span>
                   <strong>{work.name}</strong>
                   <small>{work.category}</small>
                 </span>
                 <ArrowUpRight size={17} aria-hidden="true" />
-              </a>
+              </motion.a>
             ))}
             <div className="brief-footer">
               <span className="eyebrow">Current role</span>
               <p>
-                Engineering Lead · Contract
+                Engineering Lead
                 <br />
                 <strong>Agents Only Technologies</strong>
                 <span>Part of TP</span>
               </p>
             </div>
-          </aside>
+          </motion.aside>
         </div>
       </div>
     </section>
@@ -122,7 +176,7 @@ export function Hero() {
 
 export function WorkSection() {
   const additional = projects.filter(
-    (p) => p.name === "AI Arena" || p.name === "OpenFishh",
+    (p) => ["AI Arena", "OpenFishh", "Wheeldrift", "TalPred AI"].includes(p.name),
   );
   const other = projects.filter(
     (p) =>
@@ -131,7 +185,7 @@ export function WorkSection() {
   return (
     <section id="projects" className="portfolio-section">
       <div className="portfolio-container">
-        <div className="section-heading">
+        <Reveal className="section-heading">
           <div>
             <p className="eyebrow">01 / Selected work</p>
             <h2>
@@ -144,10 +198,12 @@ export function WorkSection() {
             Business context, implementation and the engineering decisions
             behind the result.
           </p>
-        </div>
+        </Reveal>
         <div className="work-list">
           {highlights.map((work, i) => (
-            <article key={work.name} id={work.id} className="work-card">
+            <Reveal as="article" key={work.name} className="work-card" y={28}>
+              <div id={work.id} className="work-anchor" aria-hidden="true" />
+              <div className="work-spotlight" data-spotlight>
               <div className="work-card-body">
                 <div className="work-context">
                   <p className="eyebrow">
@@ -158,23 +214,43 @@ export function WorkSection() {
                   <p className="work-summary">{work.summary}</p>
                 </div>
                 <div className="work-result">
-                  <span
-                    className={`work-metric tnum ${work.metric.length > 5 ? "work-metric-long" : ""}`}
-                  >
-                    {work.metric}
-                  </span>
+                  {work.metric.includes("→") ? (
+                    <span className="work-metric tnum work-metric-long">
+                      {work.metric}
+                    </span>
+                  ) : (
+                    <CountUp
+                      value={work.metric}
+                      className="work-metric tnum"
+                    />
+                  )}
                   <p>{work.metricLabel}</p>
                   <small>{work.secondary}</small>
                 </div>
               </div>
-              <ol className="work-flow" aria-label={`${work.name} workflow`}>
+              </div>
+              <motion.ol
+                className="work-flow"
+                aria-label={`${work.name} workflow`}
+                initial="hidden"
+                whileInView="shown"
+                viewport={{ once: true, margin: "0px 0px -40px 0px" }}
+                transition={{ staggerChildren: 0.12, delayChildren: 0.15 }}
+              >
                 {work.flow.map((step, n) => (
-                  <li key={step}>
+                  <motion.li
+                    key={step}
+                    variants={{
+                      hidden: { opacity: 0, x: -8 },
+                      shown: { opacity: 1, x: 0 },
+                    }}
+                    transition={{ duration: 0.5, ease: EASE }}
+                  >
                     <span className="flow-number">0{n + 1}</span>
                     <span>{step}</span>
-                  </li>
+                  </motion.li>
                 ))}
-              </ol>
+              </motion.ol>
               <details className="work-details">
                 <summary>
                   Architecture &amp; engineering decisions{" "}
@@ -198,16 +274,26 @@ export function WorkSection() {
                   ))}
                 </dl>
               </details>
-            </article>
+            </Reveal>
           ))}
         </div>
         <div className="additional-work">
-          {additional.map((project) => (
-            <article key={project.name} className="supporting-project">
+          {additional.map((project, i) => (
+            <Reveal
+              as="article"
+              key={project.name}
+              className="supporting-project"
+              delay={(i % 2) * 0.08}
+            >
+              <div className="supporting-inner" data-spotlight>
               <p className="eyebrow">
                 {project.name === "OpenFishh"
-                  ? "Open source"
-                  : "Evaluation systems"}
+                  ? "Open-source research"
+                  : project.name === "Wheeldrift"
+                    ? "Open-source security"
+                    : project.name === "TalPred AI"
+                      ? "Quant research"
+                      : "Evaluation systems"}
               </p>
               <h3>{project.name}</h3>
               <p>{project.description}</p>
@@ -227,13 +313,17 @@ export function WorkSection() {
                   Model comparison · Controlled assessment · Scoring
                 </span>
               )}
-            </article>
+              </div>
+            </Reveal>
           ))}
         </div>
         <details className="more-work">
           <summary>
-            More product &amp; open-source work{" "}
-            <span aria-hidden="true">+</span>
+            <span>
+              More product &amp; open-source work{" "}
+              <span className="more-count">{other.length}</span>
+            </span>
+            <span className="details-indicator" aria-hidden="true">+</span>
           </summary>
           <div className="other-work-grid">
             {other.map((project) => (
@@ -278,7 +368,7 @@ export function ExpertiseSection() {
   return (
     <section id="skills" className="portfolio-section expertise-section">
       <div className="portfolio-container">
-        <div className="section-heading">
+        <Reveal className="section-heading">
           <div>
             <p className="eyebrow">03 / Engineering scope</p>
             <h2>
@@ -291,17 +381,21 @@ export function ExpertiseSection() {
             Hands-on implementation, architectural judgment and technical
             leadership.
           </p>
-        </div>
+        </Reveal>
         <div className="expertise-list">
           {Object.entries(skills).map(([category, items], i) => (
-            <div key={category} className="expertise-row">
+            <Reveal key={category} className="expertise-row" delay={i * 0.05} y={12}>
               <span className="eyebrow">0{i + 1}</span>
               <h3>{category}</h3>
-              <p>{items.join(" · ")}</p>
-            </div>
+              <ul className="skill-chips" aria-label={category}>
+                {items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </Reveal>
           ))}
         </div>
-        <div className="education-panel">
+        <Reveal className="education-panel">
           <div className="education-icon">
             <GraduationCap size={22} aria-hidden="true" />
           </div>
@@ -325,6 +419,44 @@ export function ExpertiseSection() {
               {education.degree} · {education.school} · {education.year}
             </p>
           </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export function LatestWriting({ posts }: { posts: PostCard[] }) {
+  return (
+    <section id="writing" className="portfolio-section writing-teaser">
+      <div className="portfolio-container">
+        <Reveal className="section-heading">
+          <div>
+            <p className="eyebrow">Writing &amp; research</p>
+            <h2>
+              Notes from the work.
+              <br />
+              <span>Evidence over opinion.</span>
+            </h2>
+          </div>
+          <a href="/writing/" className="text-link">
+            All writing <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+        </Reveal>
+        <div className="post-grid">
+          {posts.slice(0, 3).map((post, i) => (
+            <Reveal as="article" key={post.url} className="post-card" delay={i * 0.06}>
+              <a href={post.url} className="post-card-link" data-spotlight>
+                <p className="eyebrow">
+                  {post.type} · {post.date}
+                </p>
+                <h3>{post.title}</h3>
+                <p>{post.description}</p>
+                <span className="post-card-meta">
+                  {post.minutes} min read <ArrowUpRight size={14} aria-hidden="true" />
+                </span>
+              </a>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

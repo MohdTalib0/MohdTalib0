@@ -1,0 +1,10 @@
+---
+/** <Callout type="note|insight|warning" title="…">…</Callout> */
+interface Props { type?: "note" | "insight" | "warning"; title?: string }
+const { type = "note", title } = Astro.props;
+const label = title ?? { note: "Note", insight: "Insight", warning: "Caveat" }[type];
+---
+<aside class={`callout callout-${type}`} role="note">
+  <p class="callout-title">{label}</p>
+  <div class="callout-body"><slot /></div>
+</aside>

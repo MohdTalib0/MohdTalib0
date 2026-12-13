@@ -20,8 +20,8 @@ export const caseStudies: Record<string, CaseStudy> = {
   },
   "Dumroo 2.0": {
     problem: "An AI learning and assessment product needed production delivery, economical model inference and repeatable onboarding for US school districts.",
-    approach: "Technical lead for a 20-engineer team, reporting to the CEO; owned architecture, hiring, developer training, and roadmap execution. Delivered Dumroo 2.0 in four weeks using Next.js, TypeScript and Supabase; added role-based access and automated onboarding.",
-    decisions: "Combined RAG, conventional application logic and caching so workflows did not require a fresh model call at every step. Improved response quality through adversarial testing, failure-case analysis, prompt refinement and model-parameter tuning. Built an internal platform for setup and onboarding; established regression tests, evaluation pipelines and CI/CD.",
-    outcome: "Reduced LLM inference costs 50% and automated approximately 90% of manual setup and onboarding work. Supported adoption across six US districts and more than ten schools within six months.",
+    approach: "Technical lead for a 20+ engineer team, reporting to the CEO; owned architecture, hiring, developer training, and roadmap execution. Delivered Dumroo 2.0 in four weeks using Next.js, TypeScript and Supabase; added role-based access and automated onboarding.",
+    decisions: "Combined RAG, model routing, response caching and conventional application logic so workflows did not require a fresh model call at every step. Improved response quality through adversarial testing, failure-case analysis, prompt refinement and model-parameter tuning. Built an internal platform for setup and onboarding; established regression tests, evaluation pipelines and CI/CD.",
+    outcome: "Doubled insight accuracy, reduced LLM inference costs ~50%, automated approximately 90% of manual setup and cut school onboarding time 10x. Supported adoption across six US districts and more than ten schools within six months.",
   },
 };

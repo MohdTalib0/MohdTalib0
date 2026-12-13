@@ -1,0 +1,223 @@
+---
+import { render } from "astro:content";
+import Page from "../../layouts/Page.astro";
+import Callout from "../../components/mdx/Callout.astro";
+import Figure from "../../components/mdx/Figure.astro";
+import {
+  getPosts, postUrl, tagUrl, formatDate, isoDate, readingMinutes, wordCount,
+  TYPE_LABEL, TYPE_SCHEMA, type Post,
+} from "../../lib/posts";
+import { SITE, ids } from "../../lib/site";
+import { personal } from "../../data";
+import "katex/dist/katex.min.css";
+import "@fontsource-variable/newsreader/opsz.css";
+import "@fontsource-variable/newsreader/opsz-italic.css";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+interface Props { post: Post; newer?: Post; older?: Post }
+const { post, newer, older } = Astro.props;
+const { data } = post;
+const { Content, headings } = await render(post);
+const site = Astro.site!;
+const url = new URL(postUrl(post), site).href;
+const ogImage = `/og/${post.id}.png`;
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const modified = data.updated ?? data.date;
+const year = data.date.getUTCFullYear();
+const citation = `${personal.name}. (${year}). ${data.title}. ${SITE.name}. ${url}`;
+
+const jsonLd = [
+  {
+    "@type": TYPE_SCHEMA[data.type],
+    "@id": `${url}#article`,
+    headline: data.title,
+    description: data.description,
+    ...(data.tldr ? { abstract: data.tldr } : {}),
+    url,
+    mainEntityOfPage: url,
+    datePublished: data.date.toISOString(),
+    dateModified: modified.toISOString(),
+    author: { "@id": ids(site).person },
+    publisher: { "@id": ids(site).person },
+    image: new URL(ogImage, site).href,
+    inLanguage: SITE.locale,
+    keywords: data.tags.join(", "),
+    wordCount: wordCount(post),
+    timeRequired: `PT${readingMinutes(post)}M`,
+    isPartOf: { "@id": `${new URL("/writing/", site).href}#blog` },
+    ...(data.doi ? { sameAs: `https://doi.org/${data.doi}` } : {}),
+    ...(data.pdf ? { encoding: { "@type": "MediaObject", contentUrl: new URL(data.pdf, site).href, encodingFormat: "application/pdf" } } : {}),
+    // Plain-text twin for AI tools; also listed in /llms.txt.
+    associatedMedia: { "@type": "MediaObject", contentUrl: `${url.replace(/\/$/, "")}.md`, encodingFormat: "text/markdown" },
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: new URL("/", site).href },
+      { "@type": "ListItem", position: 2, name: "Writing", item: new URL("/writing/", site).href },
+      { "@type": "ListItem", position: 3, name: data.title, item: url },
+    ],
+  },
+];
+---
+
+<Page
+  page="writing"
+  type="article"
+  title={`${data.title} · ${SITE.name}`}
+  description={data.description}
+  image={ogImage}
+  imageAlt={data.title}
+  canonical={data.canonical}
+  noindex={data.draft}
+  publishedTime={data.date}
+  modifiedTime={modified}
+  tags={data.tags}
+  jsonLd={jsonLd}
+>
+  <link slot="head" rel="alternate" type="text/markdown" title="Markdown" href={`${postUrl(post).replace(/\/$/, "")}.md`} />
+  <article class="article" data-type={data.type}>
+    <header class="article-header">
+      <div class="portfolio-container article-header-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span><a href="/writing/">Writing</a>
+        </nav>
+        <p class="article-kicker">
+          <span class={`type-badge type-${data.type}`}>{TYPE_LABEL[data.type]}</span>
+          <time datetime={isoDate(data.date)}>{formatDate(data.date)}</time>
+          <span aria-hidden="true">·</span>
+          <span>{readingMinutes(post)} min read</span>
+          {data.draft && <span class="draft-badge">Draft · not published</span>}
+        </p>
+        <h1>{data.title}</h1>
+        <p class="article-dek">{data.description}</p>
+        <div class="article-byline">
+          <span class="byline-avatar" aria-hidden="true">MT</span>
+          <span>
+            <a href="/" rel="author">{personal.name}</a>
+            <small>Engineering Lead · AI Platforms, Security &amp; Reliability</small>
+          </span>
+          {data.updated && (
+            <span class="article-updated">
+              Updated <time datetime={isoDate(data.updated)}>{formatDate(data.updated)}</time>
+            </span>
+          )}
+        </div>
+      </div>
+    </header>
+
+    <div class="portfolio-container article-layout">
+      <div class="article-main">
+        {data.cover && (
+          <figure class="article-cover">
+            <img src={data.cover.src} width={data.cover.width} height={data.cover.height} alt={data.coverAlt ?? ""} loading="eager" decoding="async" />
+          </figure>
+        )}
+
+        {(data.tldr || data.keyFindings?.length) && (
+          <aside class="summary-box" aria-label="Summary">
+            {data.tldr && (
+              <>
+                <p class="eyebrow">TL;DR</p>
+                <p class="summary-tldr">{data.tldr}</p>
+              </>
+            )}
+            {data.keyFindings?.length && (
+              <>
+                <p class="eyebrow">Key findings</p>
+                <ol class="summary-findings">
+                  {data.keyFindings.map((f) => <li>{f}</li>)}
+                </ol>
+              </>
+            )}
+            {data.pdf && (
+              <a href={data.pdf} class="portfolio-button secondary summary-pdf" download>
+                Download the full report (PDF)
+              </a>
+            )}
+          </aside>
+        )}
+
+        <div class="prose-article">
+          <Content components={{ Callout, Figure }} />
+        </div>
+
+        <footer class="article-footer">
+          {data.tags.length > 0 && (
+            <ul class="article-tags" aria-label="Tags">
+              {data.tags.map((tag) => <li><a href={tagUrl(tag)} class="tag">#{tag}</a></li>)}
+            </ul>
+          )}
+          {data.type !== "article" && (
+            <div class="cite-box">
+              <p class="eyebrow">Cite this {TYPE_LABEL[data.type].toLowerCase()}</p>
+              <p class="cite-text">{citation}</p>
+              {data.doi && <p class="cite-text">DOI: <a href={`https://doi.org/${data.doi}`}>{data.doi}</a></p>}
+            </div>
+          )}
+          <div class="author-card">
+            <span class="byline-avatar" aria-hidden="true">MT</span>
+            <div>
+              <p><strong>{personal.name}</strong> leads engineering for AI platforms and evaluation systems, and publishes open-source research on AI security, multi-agent systems and quantitative finance.</p>
+              <p class="author-links">
+                <a href="/" class="text-link">Portfolio</a>
+                <a href={personal.linkedin} class="text-link" rel="me noopener" target="_blank">LinkedIn</a>
+                <a href={personal.github} class="text-link" rel="me noopener" target="_blank">GitHub</a>
+                <a href="/rss.xml" class="text-link">RSS</a>
+              </p>
+            </div>
+          </div>
+          {(newer || older) && (
+            <nav class="post-pager" aria-label="More writing">
+              {older ? (
+                <a href={postUrl(older)} rel="prev"><small>Previous</small>{older.data.title}</a>
+              ) : <span />}
+              {newer && (
+                <a href={postUrl(newer)} rel="next" class="next"><small>Next</small>{newer.data.title}</a>
+              )}
+            </nav>
+          )}
+        </footer>
+      </div>
+
+      {toc.length > 1 && (
+        <aside class="article-toc" aria-label="On this page">
+          <p class="eyebrow">On this page</p>
+          <ol>
+            {toc.map((h) => (
+              <li class={`toc-depth-${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>
+            ))}
+          </ol>
+        </aside>
+      )}
+    </div>
+  </article>
+</Page>
+
+<script>
+  // Highlight the section currently being read in the table of contents.
+  const links = new Map<string, HTMLAnchorElement>();
+  document.querySelectorAll<HTMLAnchorElement>(".article-toc a").forEach((a) =>
+    links.set(decodeURIComponent(a.hash.slice(1)), a),
+  );
+  if (links.size) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          links.forEach((a) => a.removeAttribute("aria-current"));
+          links.get(e.target.id)?.setAttribute("aria-current", "true");
+        });
+      },
+      { rootMargin: "-20% 0px -70% 0px" },
+    );
+    document.querySelectorAll(".prose-article h2[id], .prose-article h3[id]").forEach((h) => io.observe(h));
+  }
+</script>

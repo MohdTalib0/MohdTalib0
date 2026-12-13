@@ -1,0 +1,16 @@
+---
+/**
+ * <Figure src={import} alt="…" caption="…" />
+ * Pass an imported image (optimised at build) or a /public path.
+ */
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+interface Props { src: ImageMetadata | string; alt: string; caption?: string; wide?: boolean }
+const { src, alt, caption, wide = false } = Astro.props;
+---
+<figure class={`figure ${wide ? "figure-wide" : ""}`}>
+  {typeof src === "string"
+    ? <img src={src} alt={alt} loading="lazy" decoding="async" />
+    : <Image src={src} alt={alt} widths={[640, 960, 1400]} sizes="(min-width: 900px) 720px, 100vw" />}
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

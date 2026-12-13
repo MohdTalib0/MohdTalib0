@@ -1,0 +1,20 @@
+---
+/** Shell for every page other than home: nav island, content, static footer. */
+import type { ComponentProps } from "astro/types";
+import Base from "./Base.astro";
+import { SiteChrome, Footer } from "../App";
+import { getPosts } from "../lib/posts";
+
+type Props = ComponentProps<typeof Base> & { page?: "writing" | "other" };
+const { page = "other", ...seo } = Astro.props;
+const showWriting = (await getPosts()).length > 0;
+---
+
+<Base {...seo}>
+  <slot name="head" slot="head" />
+  <SiteChrome client:load page={page} showWriting={showWriting} />
+  <main id="main-content" class="page-main">
+    <slot />
+  </main>
+  <Footer />
+</Base>
