@@ -4,7 +4,7 @@ description: "Stock-relative features rank S&P 500 names by 5-day return vs SPY.
 type: research
 date: 2026-12-14
 tags: [quant, machine-learning, evaluation, xgboost]
-draft: true
+draft: false
 tldr: "TalPred ranks S&P 500 stocks by 5-day return vs SPY using only stock-relative features. The same signal appeared three times on data that never overlapped: IC 0.0545 in validation, 0.092 on an untouched holdout and 0.053 in a live forward test. The next step is a longer live run to make it statistically conclusive and to prove it at the portfolio level."
 keyFindings:
   - "Live forward test (Mar 26 to Apr 23, 2026): mean daily IC +0.053 over 20 target dates and 9,679 resolved predictions, close to the 0.0545 validation estimate."
@@ -78,7 +78,7 @@ After promotion, the model predicted every trading day for all 505 stocks. Each 
 | --- | --- | ---: | ---: |
 | Validation (mean of 5 seeds) | 2024-03 to 2025-08 | 0.0545 ± 0.0030 | 51.7% |
 | Untouched holdout | last 15% of history, 7,516 rows | 0.092 | 53.1% |
-| Live forward test | 2026-03-26 to 2026-04-23, 9,679 predictions | 0.053 | 54.0% |
+| Live forward test | 2026-03-26 to 2026-04-23, 9,679 predictions | 0.053 | about 54% |
 
 The holdout AUC (0.5505) is higher than validation (0.5309), which argues against overfitting. Daily cross-sectional ICs of 0.02 to 0.05 are usually treated as economically meaningful in equity factor research.[^gk]
 
