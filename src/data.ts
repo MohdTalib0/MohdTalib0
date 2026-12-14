@@ -2,7 +2,7 @@ export const personal = {
   name: "Mohd Talib",
   title: "Engineering Lead · AI Platforms, Security & Reliability · ex-Head of AI",
   tagline: "I build platforms that raise AI data quality, reduce manual work, and scale reliable operations.",
-  email: "mohammad.talib319@gmail.com",
+  email: "hi@mohdtalib.com",
   phone: "+91 7408185999",
   linkedin: "https://linkedin.com/in/mohdtalib",
   github: "https://github.com/MohdTalib0",

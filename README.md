@@ -11,7 +11,7 @@ NVIDIA program acceptance: 40% to 95%. Manual technical checks: approximately 90
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://mohdtalib.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/mohdtalib)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:mohammad.talib319@gmail.com)
+[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:hi@mohdtalib.com)
 
 <img src="https://komarev.com/ghpvc/?username=mohdtalib0&label=Profile%20views&color=3b82f6&style=flat-square" alt="Profile views" />
 
@@ -264,7 +264,7 @@ Connecting local entrepreneurs with smart investors. Community-driven investment
 
 I'm open to roles where I can lead engineering, ship fast, and work on hard AI problems.
 
-[![Get in touch](https://img.shields.io/badge/Get_in_touch-3b82f6?style=for-the-badge&logo=gmail&logoColor=white)](mailto:mohammad.talib319@gmail.com)
+[![Get in touch](https://img.shields.io/badge/Get_in_touch-3b82f6?style=for-the-badge&logo=gmail&logoColor=white)](mailto:hi@mohdtalib.com)
 [![Portfolio](https://img.shields.io/badge/See_my_work-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://mohdtalib.com)
 
 <br/>
