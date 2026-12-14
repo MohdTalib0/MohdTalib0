@@ -7,16 +7,14 @@
   NODE_VERSION = "22"
   # Résumé PDFs are built locally (npm run build:resumes); skip Chromium on deploy.
   PUPPETEER_SKIP_DOWNLOAD = "true"
-  # When the custom domain is live, set SITE_URL here or in the Netlify UI, e.g.:
-  # SITE_URL = "https://example.com"
 
-# When the custom domain is live, send the old address there permanently
-# so search ranking carries over (replace example.com):
-# [[redirects]]
-#   from = "https://mohdtalib.netlify.app/*"
-#   to = "https://example.com/:splat"
-#   status = 301
-#   force = true
+# The old Netlify address redirects permanently to the custom domain,
+# so links and search ranking carry over. Deploy previews are unaffected.
+[[redirects]]
+  from = "https://mohdtalib.netlify.app/*"
+  to = "https://mohdtalib.com/:splat"
+  status = 301
+  force = true
 
 [[headers]]
   for = "/_astro/*"

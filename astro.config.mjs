@@ -12,8 +12,8 @@ import rehypeKatex from "rehype-katex";
 /**
  * The public origin of the site. It feeds canonical URLs, the sitemap,
  * RSS, Open Graph images, JSON-LD and llms.txt. When the custom domain is
- * live, set SITE_URL in Netlify (Site settings → Environment variables),
- * or change the fallback below. Nothing else needs editing.
+ * Override with the SITE_URL environment variable if it ever changes;
+ * nothing else needs editing.
  */
 /** True once at least one non-draft post exists; empty /writing/ stays out of the sitemap. */
 const hasPublishedWriting = fs
@@ -21,7 +21,7 @@ const hasPublishedWriting = fs
   .filter((f) => /\.mdx?$/.test(f))
   .some((f) => !/^draft:\s*true\b/m.test(fs.readFileSync(new URL(`./src/content/writing/${f}`, import.meta.url), "utf8")));
 
-const SITE_URL = (process.env.SITE_URL || "https://mohdtalib.netlify.app").replace(/\/$/, "");
+const SITE_URL = (process.env.SITE_URL || "https://mohdtalib.com").replace(/\/$/, "");
 
 export default defineConfig({
   site: SITE_URL,
