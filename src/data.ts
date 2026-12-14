@@ -232,7 +232,7 @@ export const projects = [
   {
     name: "TalPred AI",
     tagline: "Quant research: cross-sectional equity alpha, validated out of sample.",
-    description: "Automated system that ranks S&P 500 stocks by expected 5-day return against SPY and trades them through simulated portfolios. Out-of-sample IC 0.092 on 7,516 unseen rows, stable across 5 seeds, positive long/short Sharpe in 11 of 11 sectors. Walk-forward validation and point-in-time fundamentals, with negative results published. Research with paper trading, not a live strategy.",
+    description: "Automated system that ranks S&P 500 stocks by expected 5-day return against SPY and trades them through simulated portfolios. Out-of-sample IC 0.092 on 7,516 unseen rows, stable across 5 seeds, positive long/short Sharpe in 11 of 11 sectors, and a live forward test (IC 0.053) that matched validation. Point-in-time fundamentals, with negative results published. Research with paper trading, not a live strategy.",
     tech: ["XGBoost", "PostgreSQL", "Redis", "MLflow", "React", "GitHub Actions"],
     github: "https://github.com/MohdTalib0/TalPred-AI",
     featured: false,
