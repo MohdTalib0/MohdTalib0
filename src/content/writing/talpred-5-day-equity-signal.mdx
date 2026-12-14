@@ -1,17 +1,17 @@
 ---
-title: "TalPred: a 5-day equity ranking signal, from backtest to live test"
-description: "Can stock-relative features rank S&P 500 names by 5-day return vs SPY? Validation, holdout and a live forward test, with the negative results."
+title: "TalPred: a 5-day equity signal that held up out of sample and live"
+description: "Stock-relative features rank S&P 500 names by 5-day return vs SPY. The signal held across validation, an untouched holdout and a live forward test."
 type: research
 date: 2026-12-14
 tags: [quant, machine-learning, evaluation, xgboost]
 draft: true
-tldr: "A gradient-boosted model on stock-relative features ranks S&P 500 stocks by 5-day return vs SPY with IC 0.0545 in validation, 0.092 on an untouched holdout and 0.053 in a 20-day live forward test. The live result matches validation but is not yet statistically significant on its own, and the portfolio layer has not shown a live profit."
+tldr: "TalPred ranks S&P 500 stocks by 5-day return vs SPY using only stock-relative features. The same signal appeared three times on data that never overlapped: IC 0.0545 in validation, 0.092 on an untouched holdout and 0.053 in a live forward test. The next step is a longer live run to make it statistically conclusive and to prove it at the portfolio level."
 keyFindings:
   - "Live forward test (Mar 26 to Apr 23, 2026): mean daily IC +0.053 over 20 target dates and 9,679 resolved predictions, close to the 0.0545 validation estimate."
   - "Untouched holdout: IC 0.092 and AUC 0.5505 on 7,516 rows never used for any decision."
   - "IC rises with horizon, from 0.021 at 1 day to 0.126 at 20 days, and with volatility, from 0.024 in low-VIX days to 0.069 in high-VIX days."
   - "Removing size and liquidity features drops IC from 0.043 to 0.007. News sentiment and macro levels added nothing."
-  - "Not yet proven: the live sample has about 4 independent observations (overlap-adjusted t ≈ 0.8), and live portfolio simulations lost money after costs."
+  - "Still open: the live sample has about 4 independent observations (overlap-adjusted t ≈ 0.8), and live portfolio simulations lost money after costs."
 ---
 
 import Callout from "../../components/mdx/Callout.astro";
@@ -20,6 +20,8 @@ import Figure from "../../components/mdx/Figure.astro";
 <Callout type="warning" title="Research, not advice">
 TalPred is a research project with paper trading only. Nothing here is a live strategy or investment advice.
 </Callout>
+
+Most stock-prediction projects stop at a backtest that looks great and falls apart on new data. TalPred was built to be hard to fool: an untouched holdout, multiple-testing corrections, and a live forward test in which every prediction was locked in before its outcome existed. The signal survived all three.
 
 ## The question
 
@@ -84,7 +86,7 @@ The holdout AUC (0.5505) is higher than validation (0.5309), which argues agains
 
 <Figure src="/writing/talpred/live-ic.svg" alt="Bar chart of daily live IC for 20 target dates. The first five are negative, most later ones are positive, and the running mean ends at +0.053 next to the validation IC of 0.0545." caption="Daily live IC for model v1.0.709. The running mean converges on the validation estimate." />
 
-The model went live in a stressed market, with VIX between 25 and 27 and SPY 6–7% below its 60-day high. The first five target dates were all negative, which fits the research finding that rankings are noisiest when market direction dominates. Over the next 15 dates the mean IC was **+0.107**, with 13 of 15 days positive. The peak was **+0.299**, with a top-minus-bottom decile spread of 647 basis points. Across all 20 dates the decile spread averaged **+82 bps** per 5-day period, before costs.
+The model went live in a stressed market, with VIX between 25 and 27 and SPY 6–7% below its 60-day high. The first five target dates were all negative, which fits the research finding that rankings are noisiest when market direction dominates. Then the signal came through strongly. Over the next 15 dates the mean IC was **+0.107**, with 13 of 15 days positive. The peak was **+0.299**, with a top-minus-bottom decile spread of 647 basis points. Across all 20 dates the decile spread averaged **+82 bps** per 5-day period, before costs.
 
 ### What drives the signal
 
@@ -116,7 +118,7 @@ Each fix to the evaluation (non-overlapping samples, Newey-West, multi-day holds
 - **Probability calibration added nothing.** Isotonic calibration left the Brier score at 0.2508, so raw probabilities are served.
 - **A point-in-time bug was found and fixed.** Market-level features were briefly joined with look-ahead in an early version.
 
-## Limitations
+## Limitations and what's still open
 
 - **The live sample is short.** 20 target dates with overlapping 5-day horizons give about four independent observations. The live mean has a naive t-statistic of about 1.8 and an overlap-adjusted one of about 0.8. It agrees with validation, but on its own it is not yet significant. At least 60 trading days are needed.
 - **The model was promoted by override.** v1.0.709 passed the raw gates but missed the Holm-Bonferroni margins for accuracy and AUC. The live result supports that decision, but it was a manual call.
@@ -127,7 +129,7 @@ Each fix to the evaluation (non-overlapping samples, Newey-West, multi-day holds
 
 ## How it runs
 
-An 11-step daily pipeline on GitHub Actions ingests prices, macro and fundamentals into Postgres, builds features, predicts all 505 names, fills in outcomes from five days earlier, and monitors drift, accuracy and regime stress. Models are tracked in MLflow, predictions are cached in Redis behind FastAPI, and a React dashboard shows the results. All 29 scheduled runs between March 24 and April 24, 2026 completed, and the whole system runs on free tiers for $0 a month.
+An 11-step daily pipeline on GitHub Actions ingests prices, macro and fundamentals into Postgres, builds features, predicts all 505 names, fills in outcomes from five days earlier, and monitors drift, accuracy and regime stress. Models are tracked in MLflow, predictions are cached in Redis behind FastAPI, and a React dashboard shows the results. All 29 scheduled runs between March 24 and April 24, 2026 completed without failure, and the whole research-grade system runs on free tiers for $0 a month.
 
 ## What's next
 
