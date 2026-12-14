@@ -1,0 +1,142 @@
+---
+title: "TalPred: a 5-day equity ranking signal, from backtest to live test"
+description: "Can stock-relative features rank S&P 500 names by 5-day return vs SPY? Validation, holdout and a live forward test, with the negative results."
+type: research
+date: 2026-12-14
+tags: [quant, machine-learning, evaluation, xgboost]
+draft: true
+tldr: "A gradient-boosted model on stock-relative features ranks S&P 500 stocks by 5-day return vs SPY with IC 0.0545 in validation, 0.092 on an untouched holdout and 0.053 in a 20-day live forward test. The live result matches validation but is not yet statistically significant on its own, and the portfolio layer has not shown a live profit."
+keyFindings:
+  - "Live forward test (Mar 26 to Apr 23, 2026): mean daily IC +0.053 over 20 target dates and 9,679 resolved predictions, close to the 0.0545 validation estimate."
+  - "Untouched holdout: IC 0.092 and AUC 0.5505 on 7,516 rows never used for any decision."
+  - "IC rises with horizon, from 0.021 at 1 day to 0.126 at 20 days, and with volatility, from 0.024 in low-VIX days to 0.069 in high-VIX days."
+  - "Removing size and liquidity features drops IC from 0.043 to 0.007. News sentiment and macro levels added nothing."
+  - "Not yet proven: the live sample has about 4 independent observations (overlap-adjusted t ≈ 0.8), and live portfolio simulations lost money after costs."
+---
+
+import Callout from "../../components/mdx/Callout.astro";
+import Figure from "../../components/mdx/Figure.astro";
+
+<Callout type="warning" title="Research, not advice">
+TalPred is a research project with paper trading only. Nothing here is a live strategy or investment advice.
+</Callout>
+
+## The question
+
+Can a model that only sees **stock-relative** information rank large US stocks by how much they will beat or lag the market over the next five trading days, and can that ranking survive data it has never seen, including data that did not exist when it was trained?
+
+Three design choices follow from that question:
+
+1. **Predict relative to SPY, not direction.** The target is whether a stock beats SPY over five days. This removes the market factor, which stock-level features cannot forecast reliably, and leaves only stock selection.
+2. **Use cross-sectional features only.** Every feature varies across stocks on the same day: ranks, z-scores and sector-neutral versions. Market-wide levels such as raw VIX are left out because they predict market timing, not ranking.
+3. **Score the ranking, not the accuracy.** Success is measured by the Spearman information coefficient (IC) between predicted probability and realized excess return, and by the spread between the top and bottom deciles. In a ranking problem, 53% directional accuracy can still be worth a lot.
+
+## Data and features
+
+- **Universe:** the 505 current S&P 500 constituents.
+- **Prices:** daily bars from March 2020 to April 2026 (770,880 bars), checked for splits.
+- **Features:** 260,090 daily snapshots from March 2024.
+- **Fundamentals:** point in time from SEC EDGAR filing dates, with yfinance as a fallback.
+- **Macro:** FRED series, joined only as of their own date.
+
+The production feature set, `cross_sectional_alpha`, has 39 features:
+
+| Group | Examples |
+| --- | --- |
+| Market ranks | 20/60/120-day momentum, short-term reversal, volatility, RSI, volume, dollar volume, sector momentum |
+| Cross-sectional and sector-neutral z-scores | momentum, volume change, volume z-score, volatility, turnover |
+| Alpha factors | idiosyncratic momentum, volatility-adjusted momentum, distance from 52-week high, volume–price divergence |
+| Relative returns | sector-relative 1 and 5 day, benchmark-relative 1 day |
+| Size and liquidity | log market cap, turnover ratio |
+| Regime indicators | bull/high-vol, bull/low-vol, sideways |
+
+The model is an XGBoost classifier. Training samples are taken every five days, so the 5-day labels never overlap and the sample counts are honest.
+
+## How it was evaluated
+
+The history is split in time order: 70% for training and walk-forward evaluation, 15% for calibration, and the last 15% as a holdout that was never used for any decision.
+
+| Control | What it guards against |
+| --- | --- |
+| Chronological 70/15/15 split | Future data leaking into training |
+| Five training seeds | Results that depend on a lucky seed |
+| Newey-West Sharpe (lag 4) | Inflation from overlapping 5-day returns |
+| Deflated Sharpe ratio over 40 trials | Picking the best of many tries |
+| Holm-Bonferroni promotion gates | Multiple testing across six gates |
+| Shuffled-label test | A pipeline that finds signal in noise |
+| FF5 + momentum attribution | Mistaking factor exposure for alpha |
+
+After promotion, the model predicted every trading day for all 505 stocks. Each prediction was stored **before** its outcome existed, and the realized excess return was filled in automatically five days later.
+
+## Results
+
+### The same signal at three stages
+
+| Stage | Data | IC | Hit rate |
+| --- | --- | ---: | ---: |
+| Validation (mean of 5 seeds) | 2024-03 to 2025-08 | 0.0545 ± 0.0030 | 51.7% |
+| Untouched holdout | last 15% of history, 7,516 rows | 0.092 | 53.1% |
+| Live forward test | 2026-03-26 to 2026-04-23, 9,679 predictions | 0.053 | 54.0% |
+
+The holdout AUC (0.5505) is higher than validation (0.5309), which argues against overfitting. Daily cross-sectional ICs of 0.02 to 0.05 are usually treated as economically meaningful in equity factor research.[^gk]
+
+### The live forward test
+
+<Figure src="/writing/talpred/live-ic.svg" alt="Bar chart of daily live IC for 20 target dates. The first five are negative, most later ones are positive, and the running mean ends at +0.053 next to the validation IC of 0.0545." caption="Daily live IC for model v1.0.709. The running mean converges on the validation estimate." />
+
+The model went live in a stressed market, with VIX between 25 and 27 and SPY 6–7% below its 60-day high. The first five target dates were all negative, which fits the research finding that rankings are noisiest when market direction dominates. Over the next 15 dates the mean IC was **+0.107**, with 13 of 15 days positive. The peak was **+0.299**, with a top-minus-bottom decile spread of 647 basis points. Across all 20 dates the decile spread averaged **+82 bps** per 5-day period, before costs.
+
+### What drives the signal
+
+<Figure src="/writing/talpred/alpha-decay.png" alt="Two panels. IC and AUC rise steadily from 1-day to 20-day horizons. Net Newey-West Sharpe is negative at 1 day and rises to 4.8 at 20 days." caption="Signal strength by prediction horizon, research data 2024–2026." />
+
+| Horizon | IC | Net Newey-West Sharpe |
+| --- | ---: | ---: |
+| 1 day | 0.021 | −1.22 |
+| 3 days | 0.038 | 2.38 |
+| 5 days | 0.041 | 1.75 |
+| 10 days | 0.078 | 2.74 |
+| 20 days | 0.126 | 4.80 |
+
+- **It grows with horizon.** The signal builds up over time rather than fading, which points to a persistent cross-sectional effect, not microstructure noise. At one day, trading costs wipe it out, so the system trades five days.
+- **It gets stronger when markets are volatile.** IC is 0.024, 0.037 and 0.069 across low, mid and high VIX terciles. Wider dispersion between stocks separates winners from losers. Classic momentum tends to do the opposite and crash in stress.
+- **It depends on size and liquidity.** Dropping those features cuts IC from 0.043 to 0.007. Dropping news sentiment or macro features changes almost nothing, so both were removed from production.
+- **It is broad.** Long/short Sharpe is positive in all 11 sectors, led by Consumer Defensive (4.5), Healthcare (4.5) and Industrials (3.7). The net long/short spread stayed positive, falling from 115 to 93 bps, when transaction costs were tripled from 10 to 30 bps.
+
+## What didn't work
+
+<Callout type="insight" title="Every tightening lowered the numbers">
+Each fix to the evaluation (non-overlapping samples, Newey-West, multi-day holds, train/serve parity) made the headline results worse. Only numbers that survived all of them are reported here.
+</Callout>
+
+- **An accuracy-first model failed.** An early version scored 61.2% validation accuracy and 50.6% in walk-forward. That is why the target became market-relative and the metrics became ranking metrics.
+- **An early Sharpe of 2.12 was retired.** It was computed before the Newey-West, multi-day-hold and train/serve fixes.
+- **2024 lost money in research backtests.** Yearly long/short Sharpe was −1.13 in 2024 and +4.28 in 2025, so that candidate failed the time-stability gate.
+- **News sentiment had no value.** Historical coverage was about 2%, with no cross-sectional lift.
+- **Probability calibration added nothing.** Isotonic calibration left the Brier score at 0.2508, so raw probabilities are served.
+- **A point-in-time bug was found and fixed.** Market-level features were briefly joined with look-ahead in an early version.
+
+## Limitations
+
+- **The live sample is short.** 20 target dates with overlapping 5-day horizons give about four independent observations. The live mean has a naive t-statistic of about 1.8 and an overlap-adjusted one of about 0.8. It agrees with validation, but on its own it is not yet significant. At least 60 trading days are needed.
+- **The model was promoted by override.** v1.0.709 passed the raw gates but missed the Holm-Bonferroni margins for accuracy and AUC. The live result supports that decision, but it was a manual call.
+- **No walk-forward for the production model.** Feature history starts in March 2024, which gives 71 of the 273 dates the walk-forward needs.
+- **Short history and survivorship.** The training window has no COVID or 2022 market, and the universe is today's constituents only.
+- **Regime dummies rank high in importance.** An ablation is still pending to confirm that the ranking does not depend on them.
+- **The portfolio layer is not proven live.** Live strategy simulations lost money after costs; the legacy book made +$422 gross but −$1,248 net per $100k over 20 days. The evidence so far is at the signal level (IC and decile spread), not at the portfolio level.
+
+## How it runs
+
+An 11-step daily pipeline on GitHub Actions ingests prices, macro and fundamentals into Postgres, builds features, predicts all 505 names, fills in outcomes from five days earlier, and monitors drift, accuracy and regime stress. Models are tracked in MLflow, predictions are cached in Redis behind FastAPI, and a React dashboard shows the results. All 29 scheduled runs between March 24 and April 24, 2026 completed, and the whole system runs on free tiers for $0 a month.
+
+## What's next
+
+1. Extend the live test to at least 60 trading days.
+2. Measure live portfolio P&L over the real 5-day holding period.
+3. Backfill features to 2019 so walk-forward covers COVID and 2022.
+4. Run the regime-indicator ablation.
+5. Train 10- and 20-day models, where research IC is highest.
+
+The code and research scripts are on [GitHub](https://github.com/MohdTalib0/TalPred-AI).
+
+[^gk]: Grinold, R. C., & Kahn, R. N. (2000). *Active Portfolio Management* (2nd ed.). McGraw-Hill.

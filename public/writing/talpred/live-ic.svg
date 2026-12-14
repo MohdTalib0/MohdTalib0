@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380" font-family="Inter, system-ui, sans-serif" font-size="12">
+<rect width="760" height="380" fill="#ffffff"/>
+<text x="56" y="22" font-size="14" font-weight="600" fill="#111827">Live forward test: daily IC by target date (v1.0.709, 2026)</text>
+<line x1="56" x2="740" y1="299.1" y2="299.1" stroke="#e5e7eb"/>
+<text x="48" y="303.1" text-anchor="end" fill="#4b5563">-0.2</text>
+<line x1="56" x2="740" y1="249.3" y2="249.3" stroke="#e5e7eb"/>
+<text x="48" y="253.3" text-anchor="end" fill="#4b5563">-0.1</text>
+<line x1="56" x2="740" y1="199.4" y2="199.4" stroke="#9ca3af"/>
+<text x="48" y="203.4" text-anchor="end" fill="#4b5563">0</text>
+<line x1="56" x2="740" y1="149.6" y2="149.6" stroke="#e5e7eb"/>
+<text x="48" y="153.6" text-anchor="end" fill="#4b5563">+0.1</text>
+<line x1="56" x2="740" y1="99.8" y2="99.8" stroke="#e5e7eb"/>
+<text x="48" y="103.8" text-anchor="end" fill="#4b5563">+0.2</text>
+<line x1="56" x2="740" y1="50.0" y2="50.0" stroke="#e5e7eb"/>
+<text x="48" y="54.0" text-anchor="end" fill="#4b5563">+0.3</text>
+<line x1="56" x2="740" y1="172.3" y2="172.3" stroke="#d97706" stroke-dasharray="5 4"/>
+<text x="62" y="166.3" fill="#b45309">validation IC 0.0545</text>
+<rect x="62.2" y="199.4" width="21.9" height="48.3" fill="#9ca3af"/>
+<text x="73.1" y="342" text-anchor="middle" fill="#4b5563">03-26</text>
+<rect x="96.4" y="199.4" width="21.9" height="71.7" fill="#9ca3af"/>
+<rect x="130.6" y="199.4" width="21.9" height="107.1" fill="#9ca3af"/>
+<text x="141.5" y="342" text-anchor="middle" fill="#4b5563">03-30</text>
+<rect x="164.8" y="199.4" width="21.9" height="21.4" fill="#9ca3af"/>
+<rect x="199.0" y="199.4" width="21.9" height="17.4" fill="#9ca3af"/>
+<text x="209.9" y="342" text-anchor="middle" fill="#4b5563">04-01</text>
+<rect x="233.2" y="167.1" width="21.9" height="32.4" fill="#2563eb"/>
+<rect x="267.4" y="139.6" width="21.9" height="59.8" fill="#2563eb"/>
+<text x="278.3" y="342" text-anchor="middle" fill="#4b5563">04-06</text>
+<rect x="301.6" y="144.6" width="21.9" height="54.8" fill="#2563eb"/>
+<rect x="335.8" y="88.3" width="21.9" height="111.1" fill="#2563eb"/>
+<text x="346.7" y="342" text-anchor="middle" fill="#4b5563">04-08</text>
+<rect x="370.0" y="165.6" width="21.9" height="33.9" fill="#2563eb"/>
+<rect x="404.2" y="199.4" width="21.9" height="3.0" fill="#9ca3af"/>
+<text x="415.1" y="342" text-anchor="middle" fill="#4b5563">04-10</text>
+<rect x="438.4" y="187.5" width="21.9" height="12.0" fill="#2563eb"/>
+<rect x="472.6" y="199.4" width="21.9" height="31.9" fill="#9ca3af"/>
+<text x="483.5" y="342" text-anchor="middle" fill="#4b5563">04-14</text>
+<rect x="506.8" y="50.5" width="21.9" height="149.0" fill="#2563eb"/>
+<rect x="541.0" y="73.4" width="21.9" height="126.1" fill="#2563eb"/>
+<text x="551.9" y="342" text-anchor="middle" fill="#4b5563">04-16</text>
+<rect x="575.2" y="93.3" width="21.9" height="106.1" fill="#2563eb"/>
+<rect x="609.4" y="105.3" width="21.9" height="94.2" fill="#2563eb"/>
+<text x="620.3" y="342" text-anchor="middle" fill="#4b5563">04-20</text>
+<rect x="643.6" y="186.5" width="21.9" height="13.0" fill="#2563eb"/>
+<rect x="677.8" y="169.5" width="21.9" height="29.9" fill="#2563eb"/>
+<text x="688.7" y="342" text-anchor="middle" fill="#4b5563">04-22</text>
+<rect x="712.0" y="188.5" width="21.9" height="11.0" fill="#2563eb"/>
+<polyline points="73.1,247.8 107.3,259.5 141.5,275.2 175.7,261.6 209.9,252.7 244.1,238.4 278.3,224.3 312.5,214.3 346.7,200.3 380.9,196.8 415.1,197.4 449.3,196.5 483.5,199.2 517.7,188.6 551.9,180.9 586.1,175.4 620.3,171.3 654.5,172.1 688.7,172.0 722.9,172.8" fill="none" stroke="#111827" stroke-width="2"/>
+<text x="56" y="368" fill="#4b5563">Bars: daily Spearman IC (blue positive, grey negative). Line: running mean, ending at +0.053.</text>
+</svg>
