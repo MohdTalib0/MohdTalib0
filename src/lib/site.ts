@@ -37,8 +37,9 @@ export const personJsonLd = (site: URL | string) => ({
   address: { "@type": "PostalAddress", addressCountry: "IN" },
   sameAs: SITE.sameAs,
   worksFor: { "@type": "Organization", name: "Agents Only Technologies" },
+  // Only completed degrees count as alumniOf; the IIT Kharagpur programme runs to 2027.
   alumniOf: [
-    { "@type": "CollegeOrUniversity", name: "Indian Institute of Technology Kharagpur" },
+    { "@type": "CollegeOrUniversity", name: "Sagar Institute of Technology & Management" },
   ],
   knowsAbout: [
     "AI Evaluation",
