@@ -13,7 +13,7 @@ I'm an Engineering Lead at **[Agents Only Technologies](https://www.agentsonly.c
 
 - **[OpenFishh](https://github.com/MohdTalib0/OpenFishh).** Can a population of LLM agents reading the live web stay grounded and calibrated? 1,200 agents in 31 domains built a 38k-belief knowledge graph with provenance over six weeks, scored against 1,357 live prediction-market contracts. Apache 2.0. [openfishh.com](https://openfishh.com)
 - **[Wheeldrift](https://github.com/MohdTalib0/wheeldrift).** A Rust CI gate that catches hijacked PyPI releases. It reads wheels without installing them, compares each upgrade with the last trusted release, and flags new startup hooks, native code, or network and process use on import. Apache 2.0.
-- **[TalPred AI](https://github.com/MohdTalib0/TalPred-AI).** Cross-sectional equity research on the S&P 500: out-of-sample IC 0.092 on 7,516 unseen rows, positive long/short Sharpe in 11 of 11 sectors, walk-forward validation, with the negative results published too. Paper trading only.
+- **[TalPred AI](https://github.com/MohdTalib0/TalPred-AI).** Cross-sectional equity research on the S&P 500: out-of-sample IC 0.092 on 7,516 unseen rows, a live forward test that matched validation (IC 0.053), and positive long/short Sharpe in 11 of 11 sectors, with the negative results published too. Paper trading only. [Research note](https://mohdtalib.com/writing/talpred-5-day-equity-signal/)
 - Contributor to **[CortexON](https://github.com/TheAgenticAI/CortexON)**, TheAgentic's open-source general-purpose agent.
 
 ## Previously
