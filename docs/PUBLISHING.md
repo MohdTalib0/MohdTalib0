@@ -63,10 +63,14 @@ a Markdown copy (`/writing/<slug>.md`), JSON-LD (BlogPosting, ScholarlyArticle o
 plus breadcrumbs), a sitemap entry, an RSS item (`/rss.xml`), and entries in
 `/llms.txt` and `/llms-full.txt`. `robots.txt` allows search and AI crawlers.
 
-## Switching to the custom domain
+## Domain
 
-1. Add the domain in Netlify (Domain management) and point DNS at Netlify.
-2. In Netlify → Site configuration → Environment variables, set `SITE_URL` to `https://yourdomain.com`.
-3. Uncomment the 301 redirect in `netlify.toml` (replace the domain) and push.
-4. In Google Search Console and Bing Webmaster Tools, add the domain and submit `/sitemap-index.xml`.
-5. Update the website link on LinkedIn and GitHub to the new domain.
+The site lives at https://mohdtalib.com (set in `astro.config.mjs`; the
+`SITE_URL` environment variable overrides it). `netlify.toml` redirects
+mohdtalib.netlify.app there with a permanent 301.
+
+Still to do outside the code:
+
+1. Netlify → Domain management → HTTPS: turn on Force HTTPS.
+2. Google Search Console and Bing Webmaster Tools: add mohdtalib.com and submit `/sitemap-index.xml`.
+3. Update the website link on LinkedIn and GitHub.

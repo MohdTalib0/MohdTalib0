@@ -9,7 +9,7 @@
 I build AI products and enterprise platforms that improve quality, reduce operating costs and make delivery repeatable.
 NVIDIA program acceptance: 40% to 95%. Manual technical checks: approximately 90% lower. Dumroo inference costs: 50% lower.
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://mohdtalib.netlify.app)
+[![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://mohdtalib.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/mohdtalib)
 [![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:mohammad.talib319@gmail.com)
 
@@ -265,7 +265,7 @@ Connecting local entrepreneurs with smart investors. Community-driven investment
 I'm open to roles where I can lead engineering, ship fast, and work on hard AI problems.
 
 [![Get in touch](https://img.shields.io/badge/Get_in_touch-3b82f6?style=for-the-badge&logo=gmail&logoColor=white)](mailto:mohammad.talib319@gmail.com)
-[![Portfolio](https://img.shields.io/badge/See_my_work-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://mohdtalib.netlify.app)
+[![Portfolio](https://img.shields.io/badge/See_my_work-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://mohdtalib.com)
 
 <br/>
 
