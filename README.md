@@ -26,7 +26,7 @@ I'm an Engineering Lead at **[Agents Only Technologies](https://www.agentsonly.c
 ## Writing
 
 <!-- writing starts -->
-Research notes and reports will be listed here once they're published on [mohdtalib.com/writing](https://mohdtalib.com/writing/).
+- [TalPred: a 5-day equity signal that held up out of sample and live](https://mohdtalib.com/writing/talpred-5-day-equity-signal/) · Dec 2026
 <!-- writing ends -->
 
 Studying Technology & AI Leadership at IIT Kharagpur (2026–2027). The best way to reach me is [hi@mohdtalib.com](mailto:hi@mohdtalib.com).
